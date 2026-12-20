@@ -89,19 +89,20 @@ function inv(){
 // de la Horda, y nunca más que el habitual. Tope: un tercio de lo que se vende por día.
 function ruta(){
  const gold=S.gold*1e4,out=[],ed=Math.round((Date.now()/1e3-D.ts_neutral)/60)
- for(const [k,ls] of Object.entries(D.rutas||{})){const x=I.get(+k);if(!x?.min)continue
-  const venta=Math.min(x.min-1,x.ref||1/0),neto=venta*(1-D.corte),tope=Math.max(1,x.spd==null?Math.min(5,x.qty):Math.floor(x.spd/3))
+ for(const [k,ls] of Object.entries(D.rutas||{})){const x=I.get(+k);if(!x?.min||!(x.spd>=1))continue          // sin ventas medidas no se sugiere: puede ser un precio trampa
+  const venta=Math.min(x.min-1,x.ref||1/0,x.c24==null?1/0:x.mkt/(1+x.c24)),neto=venta*(1-D.corte),tope=Math.max(1,Math.floor(x.spd/3))
   let q=0,c=0,top=0
   for(const [u,n] of ls){if((neto-u)/u<S.rmin/100)break;const t=Math.min(n,tope-q,Math.floor((gold*S.share/100-c)/u));if(t<=0)break;q+=t;c+=t*u;top=u}
   if(!q)continue
-  const g=neto*q-c,w=[x.ref&&x.min>x.ref*1.3&&`en la Horda está ${pct(x.min/x.ref-1)} sobre lo habitual, puede ser un pico`,x.c24<-.15&&`cayó ${Math.round(-x.c24*100)}% en 24 h`,x.spd!=null&&x.qty>x.spd*3&&'hay mucha oferta en la Horda',x.spd!=null&&x.spd<5&&'se vende poco',!x.ref&&'sin precio habitual todavía',x.spd==null&&'sin ventas estimadas todavía'].filter(Boolean)
-  const grave=w.some(y=>/pico|cayó|oferta|poco/.test(y))
+  const g=neto*q-c,w=[x.ref&&x.min>x.ref*1.3&&`en la Horda está ${pct(x.min/x.ref-1)} sobre lo habitual, puede ser un pico`,x.c24<-.15&&`cayó ${Math.round(-x.c24*100)}% en 24 h`,x.qty>x.spd*3&&'hay mucha oferta en la Horda',x.spd<5&&'se vende poco',x.qty<3&&'casi no hay publicadas para comparar',!x.ref&&'sin precio habitual todavía'].filter(Boolean)
+  const grave=w.some(y=>/pico|cayó|oferta|poco|comparar/.test(y))
   out.push([grave,g,[name(x)+(w.length?`<small class="r">⚠ ${w.join(', ')}</small>`:''),m(top),num(q),m(c),m(venta),`<b class="g">${m(g)}</b><small>${pct(g/c)}</small>`,num(x.spd)]])}
  out.sort((a,b)=>a[0]-b[0]||b[1]-a[1])
  const suma=out.filter(x=>!x[0]).reduce((s,x)=>s+x[1],0)
  return `<h2>Comprar en Booty Bay, vender en la Horda</h2><p>La ganancia ya descuenta el ${Math.round(D.corte*100)}% de la Horda, pero no el depósito si no se vende. Lo dudoso va al final. Las baratas vuelan: confirmá el precio en el juego y no pases del tope.</p>
  <div class="f">${nro('gold','Oro que tengo')+nro('share','Máximo por objeto (%)')+nro('rmin','Ganancia mínima (%)')+idioma()}</div>${
  !D.ts_neutral?empty('Todavía no hay ninguna lectura de Booty Bay. Aparece sola cuando estén cargadas las claves de Blizzard.')
+ :D.cubierto<43200?empty(`Ya leo los precios de Booty Bay, pero todavía no sé qué se vende de verdad. Llevo ${Math.floor(D.cubierto/3600)} de 12 horas midiendo ventas. Sin eso, la lista estaría llena de precios trampa que nadie paga.`)
  :`<p>Lectura de Booty Bay de hace ${ed<90?ed+' min':Math.round(ed/60)+' h'}.${out.length?` Sin contar lo dudoso, hay ${m(suma)} de ganancia posible.`:''}</p>`+(out.length?table(['Objeto','Pagar hasta','Unidades','Gastás','Vender a','Ganancia','Ventas por día'],out.slice(0,80).map(x=>x[2])):empty('Ahora nada cumple tus filtros. No comprar también es una decisión.'))}`}
 
 function mias(){
