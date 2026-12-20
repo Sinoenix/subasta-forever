@@ -1,0 +1,31 @@
+name: Reloj
+
+# Espera sin gastar servidores: la pausa la pone el "Wait timer" del entorno "espera"
+# (Settings > Environments > espera > Wait timer: 30). Siempre hay un solo reloj.
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: reloj
+  cancel-in-progress: true
+
+jobs:
+  sonar:
+    runs-on: ubuntu-latest
+    environment: espera
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Pedir otra lectura
+        run: |
+          creado=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          paso=$(( $(date +%s) - $(date -d "$creado" +%s) ))
+          if [ "$paso" -lt 900 ]; then
+            echo "::error::Falta el Wait timer del entorno 'espera'. Freno para no repetir sin pausa."
+            exit 1
+          fi
+          gh workflow run juntar.yml --repo "$GITHUB_REPOSITORY"

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Subasta Forever</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf9f8,#161112);--card:light-dark(#fff,#1f1819);--ink:light-dark(#211516,#f3eceb);--mut:light-dark(#6d5c5c,#b3a3a2);--line:light-dark(#e6dcda,#3a2d2e);--red:#8f1620;--serie:light-dark(#2a78d6,#3987e5);--good:light-dark(#006300,#4cc34c);--warn:light-dark(#8a4b00,#f0ab55);--act:light-dark(#8f1620,#ff9a94)}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--red);color:#fff}header>div,main{max-width:1120px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left))}
+header>div{padding-block:22px 0}h1{margin:0;font-size:32px;line-height:1.05;font-weight:800}#st{margin:6px 0 16px;color:#ffdcd8;font-size:15px}
+nav{display:flex;overflow-x:auto;gap:4px}nav button{flex:none;border:0;background:none;color:#ffdcd8;padding:12px 14px;min-height:44px;border-radius:8px 8px 0 0;cursor:pointer}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:600}
+button,input,select{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--serie);outline-offset:2px}
+main{padding-block:22px 70px}h2{font-size:22px;line-height:1.15;margin:0 0 6px}h3{font-size:17px;margin:26px 0 8px}p{margin:0 0 14px;max-width:68ch;color:var(--mut)}
+.f{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px}.f label{display:grid;gap:4px;font-size:14px;color:var(--mut);flex:1 1 130px;max-width:260px}.f label.w{flex:2 1 240px;max-width:420px}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:44px;width:100%;font-size:16px;color:var(--ink)}
+.b{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer}.b[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+table{border-collapse:collapse;width:100%;background:var(--card);font-variant-numeric:tabular-nums}
+th{font-size:14px;font-weight:400;color:var(--mut);vertical-align:bottom}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+.n{background:none;border:0;padding:4px 0;text-align:left;cursor:pointer;font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+small{display:block;color:var(--mut);font-size:14px}.g{color:var(--good)}.r{color:var(--warn)}b{font-weight:600}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;max-width:none}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px 20px;margin:16px 0 20px}.k div{font-size:14px;color:var(--mut)}.k strong{display:block;font-size:23px;line-height:1.2;font-weight:800;color:var(--ink)}
+.sig{border-radius:10px;padding:14px 16px;background:var(--card);border:1px solid var(--line);color:var(--ink);max-width:none}
+dialog{background:var(--bg);color:var(--ink);border:0;border-radius:14px;width:min(860px,96vw);max-height:92dvh;padding:20px max(18px,2vw)}dialog::backdrop{background:#000a}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+svg{display:block;width:100%;height:250px;touch-action:pan-y}svg text{fill:var(--mut);font-size:13px;font-family:inherit}#tip{min-height:48px;font-size:15px;color:var(--ink);margin:6px 0 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:0 28px}
+@media(max-width:640px){table.s thead{display:none}table.s tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;padding:12px;border-bottom:1px solid var(--line)}table.s td{border:0;padding:0;text-align:left}table.s td:first-child{grid-column:1/-1}table.s td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut)}}
+</style></head><body>
+<header><div><h1>Subasta Forever</h1><div id="st" role="status">Cargando precios…</div><nav role="tablist" id="nav"></nav></div></header>
+<main id="v"></main><dialog id="d" aria-label="Detalle del objeto"></dialog>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const T={ruta:'Booty Bay → Horda',merc:'Mercado',inv:'Para invertir',mias:'Mis cosas',vend:'Al vendedor'}
+const G={'':'Todo',hierbas:'Hierbas',cueros:'Cueros',pesca:'Pesca',cocina:'Cocina',telas:'Telas',minerales:'Minerales',elementales:'Elementales',encantamiento:'Encantamiento',materiales:'Otros materiales',consumibles:'Consumibles',equipo:'Equipo',recetas:'Recetas',bolsas:'Bolsas',otros:'Otros'}
+const O={oro:'Más oro por día',vs:'Más caro que lo habitual',vsb:'Más barato que lo habitual',sube:'Más subió en 24 h',baja:'Más bajó en 24 h',px:'Precio más alto'}
+const S={tab:'ruta',rmin:20,ven:[],q:'',g:'',o:'oro',gold:10,share:25,roi:15,lang:'en',fav:[],inv:[]}
+try{Object.assign(S,JSON.parse(localStorage.subastaForever||'{}'),{q:''})}catch(e){}
+const save=()=>{try{localStorage.subastaForever=JSON.stringify(S)}catch(e){}}
+let D,I=new Map(),lim=60
+const m=c=>{if(c==null)return '–';c=Math.round(c);const s=c<0?'-':'';c=Math.abs(c);const g=Math.floor(c/1e4),p=Math.floor(c/100)%100,k=c%100;return s+([g?g.toLocaleString('es-AR')+'g':'',p?p+'s':'',k&&g<10?k+'c':''].filter(Boolean).join(' ')||'0c')}
+const num=x=>x==null?'–':x<10?String(Math.round(x*10)/10).replace('.',','):Math.round(x).toLocaleString('es-AR')
+const pct=x=>x==null?'–':(x>0?'+':'')+(Math.abs(x)>=10?Math.round(x).toLocaleString('es-AR')+'x':Math.round(x*100)+'%')
+const name=r=>{const a=S.lang=='en'?r.en:r.es,b=S.lang=='en'?r.es:r.en;return `<button class="n" data-k="${r.id}">${esc(a)}</button>${a!==b?`<small>${esc(b)}</small>`:''}`}
+const table=(h,rows)=>`<table class="s"><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i?` data-l="${h[i]}"`:''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+const empty=t=>`<p class="empty">${t}</p>`
+const sel=(k,l,o)=>`<label>${l}<select id="f-${k}" data-f="${k}">${Object.entries(o).map(([v,t])=>`<option value="${v}"${v===S[k]?' selected':''}>${t}</option>`).join('')}</select></label>`
+const nro=(k,l)=>`<label>${l}<input id="f-${k}" type="number" inputmode="decimal" min="0" step="any" data-f="${k}" value="${esc(S[k])}"></label>`
+const idioma=()=>sel('lang','Nombres en',{en:'Inglés',es:'Español'})
+const listo=()=>D.dias>=D.min_dias&&D.lecturas>=D.min_lecturas
+const falta=()=>`Van ${D.dias} de ${D.min_dias} días y ${D.lecturas} de ${D.min_lecturas} lecturas. Hasta completar eso no sé cuál es el precio habitual, y sugerirte una inversión sería adivinar.`
+
+function merc(){
+ const q=S.q.toLowerCase().trim()
+ let r=[...I.values()].filter(x=>(!S.g||x.g==S.g)&&(!q||x.en.toLowerCase().includes(q)||x.es.toLowerCase().includes(q)))
+ const key={oro:x=>x.spd==null?x.mkt*x.qty/1e6:x.spd*x.mkt,vs:x=>x.vs,vsb:x=>x.vs==null?null:-x.vs,sube:x=>x.c24,baja:x=>x.c24==null?null:-x.c24,px:x=>x.mkt}[S.o]
+ if(/^(vs|sube|baja)/.test(S.o))r=r.filter(x=>key(x)!=null&&x.spd>=5)
+ else if(!q)r=r.filter(x=>x.mkt!=null)
+ r.sort((a,b)=>(key(b)??-1)-(key(a)??-1))
+ const extra=S.o=='oro'&&D.cubierto<43200?' Todavía no hay ventas estimadas, así que el orden es por el valor de lo publicado.':''
+ return `<div class="f"><label class="w">Buscar en inglés o español<input id="f-q" type="search" data-f="q" value="${esc(S.q)}" placeholder="Tough Condor Meat"></label>${sel('g','Categoría',G)}${sel('o','Ordenar por',O)}${idioma()}</div><div id="lista">${
+ r.length?table(['Objeto','Más barato','Habitual','24 horas','Publicadas','Ventas por día*'],r.slice(0,lim).map(x=>[name(x),m(x.min),m(x.ref)+(x.vs==null?'':`<small>hoy ${pct(x.vs)}</small>`),pct(x.c24),num(x.qty),num(x.spd)]))+(r.length>lim?`<p style="margin-top:14px"><button class="b" id="mas">Ver más (${(r.length-lim).toLocaleString('es-AR')})</button></p>`:'')
+ +`<p style="margin-top:14px">* Estimación: lo que desapareció antes de vencer. Puede incluir gente que canceló.${extra}</p>`
+ :empty(/^(vs|sube|baja)/.test(S.o)&&!q?'Falta historial para este orden. Se llena solo con los días.':'No hay nada con ese nombre en la subasta guardada. El equipo con sufijo al azar ("of the Bear") no se sigue, porque cada uno tiene su precio.')}</div>`}
+
+// Qué comprar y cuánto queda limpio. Reventa prudente: lo menor entre el precio habitual
+// y quedar 1 cobre debajo de lo más barato que siga publicado después de tu compra.
+function plan(ls,ref,maxU,maxC,roi){let q=0,c=0,best=null
+ for(let i=0;i<ls.length;i++){const [u,n]=ls[i],t=Math.min(n,Math.floor(maxU-q),Math.floor((maxC-c)/u));if(t<=0)break
+  q+=t;c+=t*u;const next=t<n?u:ls[i+1]?.[0],sell=next?Math.min(ref,next-1):ref,net=sell*(1-D.corte)*q-c
+  if(net>0&&net/c>=roi&&(!best||net>best.net))best={q,c,top:u,sell,net,roi:net/c}
+  if(t<n)break}
+ return best}
+function inv(){
+ const gold=S.gold*1e4,out=[]
+ for(const [k,ls] of Object.entries(D.ofertas)){const x=I.get(+k);if(!x?.ref||!x.spd)continue
+  const p=plan(ls,x.ref,x.spd*2,gold*S.share/100,S.roi/100);if(!p)continue
+  const w=[x.spd<5&&'se vende poco',x.dias<7&&'poco historial',p.roi>1&&'demasiado bueno: revisalo en el juego'].filter(Boolean)
+  out.push([p.net-(p.roi>1||x.spd<5?1e12:0),[name(x)+(w.length?`<small class="r">⚠ ${w.join(', ')}</small>`:''),m(p.top),num(p.q),m(p.c),m(p.sell),`<b class="g">${m(p.net)}</b><small>${pct(p.roi)}</small>`]])}
+ out.sort((a,b)=>b[0]-a[0])
+ return `<h2>Publicado por debajo de su precio habitual</h2><p>La ganancia ya descuenta el ${Math.round(D.corte*100)}% de la subasta, pero no el depósito si no se vende. Nunca sugiere más de lo que se vende en dos días, y lo dudoso va al final. El precio puede haber cambiado: miralo en el juego antes de comprar.</p>
+ <div class="f">${nro('gold','Oro que tengo')+nro('share','Máximo por objeto (%)')+nro('roi','Ganancia mínima (%)')+idioma()}</div>${
+ out.length?table(['Objeto','Comprar hasta','Unidades','Gastás','Revendés a','Ganancia'],out.slice(0,60).map(x=>x[1])):empty(listo()?'Ahora nada cumple tus filtros. No comprar también es una decisión.':falta())}`}
+
+// Comprar en la neutral y vender en la Horda. Precio de venta prudente: 1 cobre debajo del más barato
+// de la Horda, y nunca más que el habitual. Tope: un tercio de lo que se vende por día.
+function ruta(){
+ const gold=S.gold*1e4,out=[],ed=Math.round((Date.now()/1e3-D.ts_neutral)/60)
+ for(const [k,ls] of Object.entries(D.rutas||{})){const x=I.get(+k);if(!x?.min)continue
+  const venta=Math.min(x.min-1,x.ref||1/0),neto=venta*(1-D.corte),tope=Math.max(1,x.spd==null?Math.min(5,x.qty):Math.floor(x.spd/3))
+  let q=0,c=0,top=0
+  for(const [u,n] of ls){if((neto-u)/u<S.rmin/100)break;const t=Math.min(n,tope-q,Math.floor((gold*S.share/100-c)/u));if(t<=0)break;q+=t;c+=t*u;top=u}
+  if(!q)continue
+  const g=neto*q-c,w=[x.ref&&x.min>x.ref*1.3&&`en la Horda está ${pct(x.min/x.ref-1)} sobre lo habitual, puede ser un pico`,x.c24<-.15&&`cayó ${Math.round(-x.c24*100)}% en 24 h`,x.spd!=null&&x.qty>x.spd*3&&'hay mucha oferta en la Horda',x.spd!=null&&x.spd<5&&'se vende poco',!x.ref&&'sin precio habitual todavía',x.spd==null&&'sin ventas estimadas todavía'].filter(Boolean)
+  const grave=w.some(y=>/pico|cayó|oferta|poco/.test(y))
+  out.push([grave,g,[name(x)+(w.length?`<small class="r">⚠ ${w.join(', ')}</small>`:''),m(top),num(q),m(c),m(venta),`<b class="g">${m(g)}</b><small>${pct(g/c)}</small>`,num(x.spd)]])}
+ out.sort((a,b)=>a[0]-b[0]||b[1]-a[1])
+ const suma=out.filter(x=>!x[0]).reduce((s,x)=>s+x[1],0)
+ return `<h2>Comprar en Booty Bay, vender en la Horda</h2><p>La ganancia ya descuenta el ${Math.round(D.corte*100)}% de la Horda, pero no el depósito si no se vende. Lo dudoso va al final. Las baratas vuelan: confirmá el precio en el juego y no pases del tope.</p>
+ <div class="f">${nro('gold','Oro que tengo')+nro('share','Máximo por objeto (%)')+nro('rmin','Ganancia mínima (%)')+idioma()}</div>${
+ !D.ts_neutral?empty('Todavía no hay ninguna lectura de Booty Bay. Aparece sola cuando estén cargadas las claves de Blizzard.')
+ :`<p>Lectura de Booty Bay de hace ${ed<90?ed+' min':Math.round(ed/60)+' h'}.${out.length?` Sin contar lo dudoso, hay ${m(suma)} de ganancia posible.`:''}</p>`+(out.length?table(['Objeto','Pagar hasta','Unidades','Gastás','Vender a','Ganancia','Ventas por día'],out.slice(0,80).map(x=>x[2])):empty('Ahora nada cumple tus filtros. No comprar también es una decisión.'))}`}
+
+function mias(){
+ const f=S.fav.map(k=>I.get(k)).filter(Boolean)
+ let tot=0,costo=0
+ const r=S.inv.map((v,i)=>{const x=I.get(v.k);if(!x)return null;const c=v.q*v.p,n=x.mkt==null?null:x.mkt*(1-D.corte)*v.q-c;costo+=c;tot+=n||0
+  return [name(x),num(v.q),m(v.p),m(x.mkt),n==null?'–':`<b class="${n>=0?'g':'r'}">${m(n)}</b><small>${pct(n/c)}</small>`,`<div class="row" style="margin:0"><button class="b" data-sold="${i}">Vendí</button><button class="b" data-del="${i}">Quitar</button></div>`]}).filter(Boolean)
+ return `<h2>Compras para revender</h2>${r.length?`<p>Pusiste ${m(costo)}. Si vendieras todo al precio de hoy, ${tot>=0?'ganarías':'perderías'} <b class="${tot>=0?'g':'r'}">${m(Math.abs(tot))}</b> después de la comisión.</p>`+table(['Objeto','Unidades','Pagaste c/u','Hoy c/u','Resultado',''],r):empty('Abrí un objeto y anotá cuánto compraste y a qué precio. Acá vas a ver si vas ganando o perdiendo.')}
+ <h2 style="margin-top:34px">Ganancia ya cobrada</h2>${S.ven.length?`<p>En ${S.ven.length} ${S.ven.length==1?'venta':'ventas'} ganaste <b class="g">${m(S.ven.reduce((s,v)=>s+gan(v),0))}</b> después de la comisión. Hoy: ${m(S.ven.filter(v=>new Date(v.t).toDateString()==new Date().toDateString()).reduce((s,v)=>s+gan(v),0))}.</p>`+table(['Objeto','Unidades','Pagaste c/u','Vendiste c/u','Ganancia','Día',''],S.ven.map((v,i)=>[I.get(v.k)?name(I.get(v.k)):'Objeto #'+v.k,num(v.q),m(v.p),m(v.s),`<b class="${gan(v)>=0?'g':'r'}">${m(gan(v))}</b>`,fecha(v.t/1e3),`<button class="b" data-delv="${i}">Quitar</button>`]).reverse()):empty('Cuando se venda una compra, tocá "Vendí" y poné a cuánto. Acá se suma tu ganancia real.')}
+ <h2 style="margin-top:34px">Los que seguís</h2>${f.length?table(['Objeto','Más barato','Habitual','24 horas','Publicadas','Ventas por día'],f.map(x=>[name(x),m(x.min),m(x.ref),pct(x.c24),num(x.qty),num(x.spd)])):empty('Abrí un objeto y tocá "Seguir" para tenerlo a mano.')}
+ <p style="margin-top:14px">Esto queda guardado solo en este navegador. En otro aparato vas a tener que anotarlo de nuevo.</p>`}
+
+function vend(){
+ const out=[],gold=S.gold*1e4
+ for(const [k,ls] of Object.entries(D.ofertas)){const x=I.get(+k);if(!x?.v)continue;let q=0,c=0,top=0
+  for(const [u,n] of ls){if(u>=x.v)break;const t=Math.min(n,Math.floor((gold-c)/u));if(t<=0)break;q+=t;c+=t*u;top=u}
+  const n=x.v*q-c;if(n>=50)out.push([n,[name(x),m(top),num(q),m(c),m(x.v),`<b class="g">${m(n)}</b>`]])}
+ out.sort((a,b)=>b[0]-a[0])
+ return `<h2>Más barato que lo que paga un vendedor</h2><p>Comprás en la subasta y se lo vendés a cualquier NPC. No depende del historial. Probá primero con una unidad, porque algunos objetos no los compra ninguno.</p><div class="f">${nro('gold','Oro que tengo')+idioma()}</div>${
+ out.length?table(['Objeto','Comprar hasta','Unidades','Gastás','Paga el vendedor','Ganancia'],out.slice(0,60).map(x=>x[1])):empty('Nada por debajo del precio de vendedor en la última lectura.')}`}
+
+const gan=v=>v.q*(v.s*(1-D.corte)-v.p)
+const V={ruta,merc,inv,mias,vend}
+function draw(){save();$('#nav').innerHTML=Object.entries(T).map(([k,v])=>`<button role="tab" aria-selected="${S.tab==k}" data-t="${k}">${v}</button>`).join('');$('#v').innerHTML=V[S.tab]()}
+
+const fecha=(t,h)=>new Date(t*1e3).toLocaleString('es-AR',h?{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short'})
+let R=7
+function grafico(p,ref){
+ const s=$('#ln');if(!s)return
+ const W=s.clientWidth,H=250,L=66,B=26,v=p.map(x=>x[1]).concat(ref||[]);let a=Math.min(...v),b=Math.max(...v);const pad=(b-a||b)*.12;a=Math.max(0,a-pad);b+=pad
+ const t0=p[0][0],t1=p.at(-1)[0],X=t=>L+(t-t0)/((t1-t0)||1)*(W-L-10),Y=y=>10+(b-y)/(b-a)*(H-B-10)
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`)
+ // un hueco largo sin lecturas corta la línea: no se inventa lo que no se vio
+ let path='';p.forEach((x,i)=>{path+=(i&&x[0]-p[i-1][0]<(x[4]?1.6:.45)*86400?'L':'M')+X(x[0]).toFixed(1)+' '+Y(x[1]).toFixed(1)})
+ s.innerHTML=[a+pad*.6,(a+b)/2,b-pad*.6].map(y=>`<line x1="${L}" x2="${W-10}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(y)+4}" text-anchor="end">${m(y)}</text>`).join('')
+ +(ref?`<line x1="${L}" x2="${W-10}" y1="${Y(ref)}" y2="${Y(ref)}" stroke="var(--mut)" stroke-dasharray="5 4"/><text x="${W-12}" y="${Y(ref)-6}" text-anchor="end">habitual</text>`:'')
+ +`<path d="${path}" fill="none" stroke="var(--serie)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(t1)}" cy="${Y(p.at(-1)[1])}" r="4" fill="var(--serie)"/><text x="${L}" y="${H-5}">${fecha(t0)}</text><text x="${W-10}" y="${H-5}" text-anchor="end">${fecha(t1)}</text><g id="cur" visibility="hidden"><line y1="10" y2="${H-B}" stroke="var(--mut)"/><circle r="5" fill="var(--serie)" stroke="var(--bg)" stroke-width="2"/></g>`
+ s.onpointermove=s.onpointerdown=e=>{const t=t0+(e.clientX-s.getBoundingClientRect().left-L)/(W-L-10)*(t1-t0);let q=p[0];for(const z of p)if(Math.abs(z[0]-t)<Math.abs(q[0]-t))q=z
+  const c=$('#cur');c.setAttribute('visibility','visible');c.firstChild.setAttribute('x1',X(q[0]));c.firstChild.setAttribute('x2',X(q[0]));c.lastChild.setAttribute('cx',X(q[0]));c.lastChild.setAttribute('cy',Y(q[1]))
+  $('#tip').textContent=`${fecha(q[0],!q[4])}: ${m(q[1])}. La más barata ${m(q[2])}, ${num(q[3])} publicadas.`}}
+const med=a=>{a=[...a].sort((x,y)=>x-y);return a.length%2?a[a.length>>1]:(a[a.length/2-1]+a[a.length/2])/2}
+function porHora(h){const dias={},hs={}
+ for(const [t,p] of h){const d=new Date(t*1e3);(dias[d.toDateString()]??=[]).push([d.getHours(),p])}
+ for(const v of Object.values(dias))if(v.length>=6){const a=v.reduce((s,x)=>s+x[1],0)/v.length;for(const [o,p] of v)(hs[o]??=[]).push(p/a-1)}
+ return Object.entries(hs).filter(x=>x[1].length>=3).map(([o,v])=>[+o,med(v)])}
+async function abrir(k){
+ const x=I.get(k),d=$('#d');let z;d.innerHTML='<p>Cargando historial…</p>';if(!d.open)d.showModal()
+ try{const r=await fetch(`datos/${k%D.partes}.json?${D.ts}`);if(!r.ok)throw 0;z=(await r.json())[k]}catch(e){d.innerHTML='<p>No pude bajar el historial. Probá de nuevo en un rato.</p><button class="b" data-x>Cerrar</button>';return}
+ const hs=z.h.map(([i,...r])=>[D.th[i],...r,0]),all=z.d.map(([i,...r])=>[D.td[i],...r,1]).concat(hs),h=porHora(hs),top=[...h].sort((a,b)=>b[1]-a[1]),hh=a=>a.map(y=>`${y[0]} h (${pct(y[1])})`).join(', ')
+ const corte=[];let ac=0;for(const [u,n] of z.l){ac+=n;corte.push([m(u),num(n),num(ac)])}
+ const neto=x.min&&(x.min-1)*(1-D.corte)
+ const senal=x.vs==null?`<b>Todavía no sé si está caro o barato.</b> ${x.dias<D.min_dias?`Tengo ${x.dias} de ${D.min_dias} días de este objeto.`:'Ahora no hay ninguna publicada o falta historial.'}`
+  :x.vs>=.1?`<b>Está ${pct(x.vs)} sobre lo habitual.</b> Si lo tenés, es buen momento para vender. Para comprar, mejor esperar.`
+  :x.vs<=-.1?`<b>Está ${pct(x.vs)} respecto de lo habitual.</b> Si lo tenés, conviene esperar. Para comprar está barato, pero mirá el gráfico: si viene cayendo hace días, puede seguir.`
+  :`<b>Está en su precio habitual.</b> No hay ventaja clara ni para comprar ni para vender.`
+ d.innerHTML=`<div class="top"><div><h2>${esc(S.lang=='en'?x.en:x.es)}</h2><p>${esc(S.lang=='en'?x.es:x.en)}</p></div><button class="b" data-x>Cerrar</button></div>
+ <p class="sig">${senal}</p>
+ <div class="k"><div><strong>${m(x.min)}</strong>la más barata</div><div><strong>${m(x.ref)}</strong>habitual (14 días)</div><div><strong>${num(x.qty)}</strong>publicadas</div><div><strong>${num(x.spd)}</strong>ventas por día, estimadas</div></div>
+ <div class="row" id="rg">${[[1,'24 h'],[7,'7 días'],[30,'30 días'],[0,'Todo']].map(([n,t])=>`<button class="b" data-r="${n}" aria-pressed="${R==n}">${t}</button>`).join('')}</div>
+ <div id="gr"></div>
+ <div class="two"><div><h3>Qué hay publicado ahora</h3>${corte.length?`<table><thead><tr><th>Precio c/u</th><th>Unidades</th><th>Acumulado</th></tr></thead><tbody>${corte.slice(0,10).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table><p style="margin-top:10px">Si publicás 1 cobre abajo, te quedan ${m(neto)} por unidad después de la comisión.${x.v?` El vendedor paga ${m(x.v)}.`:''}</p>`:'<p>Nada en la última lectura.</p>'}</div>
+ <div><h3>A qué hora conviene</h3>${h.length>=12?`<p>Más caro, para vender: ${hh(top.slice(0,3))}.</p><p>Más barato, para comprar: ${hh(top.slice(-3).reverse())}.</p><p>Comparado con el promedio de cada día, en tu hora local.</p>`:'<p>Hacen falta al menos 3 días con lecturas a distintas horas.</p>'}
+ <h3>Seguirlo</h3><div class="row"><button class="b" id="fav" aria-pressed="${S.fav.includes(k)}">${S.fav.includes(k)?'Siguiendo':'Seguir'}</button></div>
+ <form id="cmp" class="f"><label>Compré (unidades)<input id="c-q" type="number" inputmode="numeric" min="1" step="1" required></label><label>Pagué c/u (en silver)<input id="c-p" type="number" inputmode="decimal" min="0.01" step="0.01" required></label><button class="b" style="align-self:end">Anotar compra</button></form></div></div>`
+ const pinta=()=>{const c=R?D.ts-R*86400:0,p=all.filter(y=>y[0]>=c);$('#gr').innerHTML=p.length>1?'<svg id="ln" role="img" aria-label="Precio de mercado en el tiempo"></svg><p id="tip">Tocá el gráfico para ver cada lectura.</p>':'<p class="empty">Todavía no hay lecturas suficientes para el gráfico.</p>';if(p.length>1)grafico(p,x.ref)}
+ pinta();d.scrollTop=0
+ $('#rg').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;R=+b.dataset.r;for(const y of $('#rg').children)y.setAttribute('aria-pressed',y==b);pinta()}
+ $('#fav').onclick=e=>{const y=!S.fav.includes(k);S.fav=y?[...S.fav,k]:S.fav.filter(a=>a!=k);e.target.textContent=y?'Siguiendo':'Seguir';e.target.setAttribute('aria-pressed',y);save()}
+ $('#cmp').onsubmit=e=>{e.preventDefault();S.inv.push({k,q:+$('#c-q').value,p:Math.round(+$('#c-p').value*100)});S.tab='mias';d.close();draw()}}
+
+document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let t
+ if(t=c('[data-t]')){S.tab=t.dataset.t;lim=60;draw()}else if(t=c('[data-k]'))abrir(+t.dataset.k)
+ else if(c('[data-x]')||e.target==$('#d'))$('#d').close()
+ else if(t=c('[data-del]')){S.inv.splice(+t.dataset.del,1);draw()}
+ else if(t=c('[data-delv]')){S.ven.splice(+t.dataset.delv,1);draw()}
+ else if(t=c('[data-sold]')){const i=+t.dataset.sold,v=S.inv[i],u=prompt(`¿Cuántas vendiste? (tenés ${v.q})`,v.q);if(u==null)return
+  const n=Math.min(v.q,Math.floor(+u)),s=n>0&&prompt('¿A cuánto cada una, en silver? (3g 20s = 320)');const p=+String(s||'').replace(',','.')
+  if(!(n>0)||!(p>0))return
+  S.ven.push({k:v.k,q:n,p:v.p,s:Math.round(p*100),t:Date.now()});v.q-=n;if(!v.q)S.inv.splice(i,1);draw()}
+ else if(c('#mas')){lim+=100;draw()}})
+$('#d').addEventListener('close',()=>{if(D&&S.tab=='mias')draw()})
+document.addEventListener('input',e=>{if(e.target.id=='f-q'){S.q=e.target.value;lim=60;const x=document.createElement('div');x.innerHTML=merc();$('#lista').innerHTML=x.querySelector('#lista').innerHTML}})
+document.addEventListener('change',e=>{const f=e.target.dataset.f;if(f&&f!='q'){S[f]=e.target.type=='number'?Math.max(0,+e.target.value||0):e.target.value;lim=60;draw()}})
+function estado(){const a=Math.round((Date.now()/1e3-D.ts)/60);$('#st').textContent=`Horda, PvP, US. Precios de hace ${a<90?a+' min':Math.round(a/60)+' h'}. ${D.lecturas} lecturas guardadas en ${D.dias} ${D.dias==1?'día':'días'}.`+(a>240?' Ojo: hace rato que no entra una lectura nueva.':'')}
+async function cargar(){
+ try{const r=await fetch('datos/resumen.json?'+Math.floor(Date.now()/6e4));if(!r.ok)throw 0;const n=await r.json()
+  if(!D||n.ts!=D.ts){const primero=!D;D=n;I=new Map(D.filas.map(([id,en,es,g,v,min,mkt,qty,ref,dias,spd,p24,p7])=>[id,{id,en,es,g,v,min,mkt,qty,ref,dias,spd,vs:ref&&mkt?mkt/ref-1:null,c24:p24&&mkt?mkt/p24-1:null,c7:p7&&mkt?mkt/p7-1:null}]));if(primero||!$('#v').contains(document.activeElement))draw()}
+  estado()}catch(e){if(!D){$('#st').textContent='No pude bajar los precios. Recargá en un rato.'}}}
+cargar();setInterval(cargar,3e5)
+}
+</script></body></html>
