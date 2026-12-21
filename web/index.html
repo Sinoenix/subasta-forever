@@ -74,6 +74,13 @@ function plan(ls,ref,maxU,maxC,roi){let q=0,c=0,best=null
   if(net>0&&net/c>=roi&&(!best||net>best.net))best={q,c,top:u,sell,net,roi:net/c}
   if(t<n)break}
  return best}
+// Para cazar en la Horda lo mal publicado: cosas que se venden mucho, a un precio que deja ganancia aun revendiendo ahí mismo.
+function gangas(){
+ const l=[],gold=S.gold*1e4
+ for(const x of I.values()){if(!x.ref||!x.min||x.dias<D.min_dias||!(x.spd>=15)||!apto(x)||x.c24<-.15||x.vs>.3)continue
+  const v=Math.min(x.ref,x.mkt,x.c24==null?1/0:x.mkt/(1+x.c24))*(1-D.corte),t=Math.floor(v/1.3),q=Math.min(Math.floor(x.spd/3)-tengo(x.id),Math.floor(gold*S.share/100/t))
+  if(t>x.v&&t>=1000&&q>=1)l.push([(v-t)*x.spd,x,t,q])}   // desde 10 de plata: por centavos no vale el viaje
+ return l.sort((a,b)=>b[0]-a[0]).slice(0,40).map(a=>a.slice(1))}
 function inv(){
  const gold=S.gold*1e4,out=[]
  for(const [k,ls] of Object.entries(D.ofertas)){const x=I.get(+k);if(!x?.ref||!x.spd)continue
@@ -82,28 +89,40 @@ function inv(){
   out.push([p.net-(p.roi>1||x.spd<5?1e12:0),[name(x)+(w.length?`<small class="r">⚠ ${w.join(', ')}</small>`:''),m(p.top),num(p.q),m(p.c),m(p.sell),`<b class="g">${m(p.net)}</b><small>${pct(p.roi)}</small>`]])}
  out.sort((a,b)=>b[0]-a[0])
  return `<h2>Publicado por debajo de su precio habitual</h2><p>La ganancia ya descuenta el ${Math.round(D.corte*100)}% de la subasta, pero no el depósito si no se vende. Nunca sugiere más de lo que se vende en dos días, y lo dudoso va al final. El precio puede haber cambiado: miralo en el juego antes de comprar.</p>
- <div class="f">${nro('gold','Oro que tengo')+nro('share','Máximo por objeto (%)')+nro('roi','Ganancia mínima (%)')+idioma()}</div>${
+ <div class="f">${nro('gold','Oro que tengo')+nro('share','Máximo por objeto (%)')+nro('roi','Ganancia mínima (%)')+idioma()}</div>${listo()?lista('hs','Cazá lo mal publicado en la Horda.','Son objetos que se venden mucho, con un tope que deja al menos 30% limpio. Lo normal es que casi todos salgan vacíos: si aparece uno, es una ganga.','Horda',gangas()):''}${
  out.length?table(['Objeto','Comprar hasta','Unidades','Gastás','Revendés a','Ganancia'],out.slice(0,60).map(x=>x[1])):empty(listo()?'Ahora nada cumple tus filtros. No comprar también es una decisión.':falta())}`}
 
 // Comprar en la neutral y vender en la Horda. Precio de venta prudente: 1 cobre debajo del más barato
 // de la Horda, y nunca más que el habitual. Tope: un tercio de lo que se vende por día.
+// Auctionator: "nombre exacto";...;precio maximo en oro;...;cantidad
+const oroTxt=c=>(Math.floor(c)/1e4).toFixed(4),apto=x=>!/["^;]|^Objeto #/.test(x.en)
+const tengo=k=>S.inv.reduce((s,v)=>s+(v.k==k?v.q:0),0)
+let LISTAS={}
+function lista(id,titulo,ayuda,nom,l){
+ const f=new Date().toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',hour12:false}).replace(/\D+/g,'-')
+ LISTAS[id]=l.length?`${nom} ${f}h^`+l.map(([x,tope,q])=>`"${x.en}";;0;0;0;0;0;0;0;${oroTxt(tope)};;;;${q}`).join('^'):''
+ return `<div class="sig" style="margin:0 0 16px"><b>${titulo}</b> <span style="color:var(--mut)">${ayuda}</span><div class="row" style="margin:12px 0 0">${l.length?`<button class="b" data-copiar="${id}">Copiar ${l.length} objetos para Auctionator</button>`:'Ahora no hay nada que cumpla las condiciones.'}</div><div id="cp-${id}"></div></div>`}
+const venta1=x=>Math.min(x.min-1,x.ref||1/0,x.c24==null?1/0:x.mkt/(1+x.c24))
+
 function ruta(){
- const gold=S.gold*1e4,out=[],ed=Math.round((Date.now()/1e3-D.ts_neutral)/60)
+ const gold=S.gold*1e4,out=[],aus=[],ed=Math.round((Date.now()/1e3-D.ts_neutral)/60)
  for(const [k,ls] of Object.entries(D.rutas||{})){const x=I.get(+k);if(!x?.min||!(x.spd>=1))continue          // sin ventas medidas no se sugiere: puede ser un precio trampa
-  const venta=Math.min(x.min-1,x.ref||1/0,x.c24==null?1/0:x.mkt/(1+x.c24)),neto=venta*(1-D.corte),tope=Math.max(1,Math.floor(x.spd/3))
+  const ya=tengo(x.id),venta=venta1(x),neto=venta*(1-D.corte),tope=Math.max(1,Math.floor(x.spd/3))-ya
   let q=0,c=0,top=0
   for(const [u,n] of ls){if((neto-u)/u<S.rmin/100)break;const t=Math.min(n,tope-q,Math.floor((gold*S.share/100-c)/u));if(t<=0)break;q+=t;c+=t*u;top=u}
   if(!q)continue
-  const g=neto*q-c,w=[x.ref&&x.min>x.ref*1.3&&`en la Horda está ${pct(x.min/x.ref-1)} sobre lo habitual, puede ser un pico`,x.c24<-.15&&`cayó ${Math.round(-x.c24*100)}% en 24 h`,x.qty>x.spd*3&&'hay mucha oferta en la Horda',x.spd<5&&'se vende poco',x.qty<3&&'casi no hay publicadas para comparar',!x.ref&&'sin precio habitual todavía'].filter(Boolean)
-  const grave=w.some(y=>/pico|cayó|oferta|poco|comparar/.test(y))
-  out.push([grave,g,[name(x)+(w.length?`<small class="r">⚠ ${w.join(', ')}</small>`:''),m(top),num(q),m(c),m(venta),`<b class="g">${m(g)}</b><small>${pct(g/c)}</small>`,num(x.spd)]])}
- out.sort((a,b)=>a[0]-b[0]||b[1]-a[1])
- const suma=out.filter(x=>!x[0]).reduce((s,x)=>s+x[1],0)
+  const g=neto*q-c,w=[g/c>4&&x.spd<15&&'demasiado bueno y se vende poco: puede ser un precio inflado',x.ref&&x.min>x.ref*1.3&&`en la Horda está ${pct(x.min/x.ref-1)} sobre lo habitual, puede ser un pico`,x.c24<-.15&&`cayó ${Math.round(-x.c24*100)}% en 24 h`,x.qty>x.spd*3&&'hay mucha oferta en la Horda',x.spd<5&&'se vende poco',x.qty<3&&'casi no hay publicadas para comparar',!x.ref&&'sin precio habitual todavía'].filter(Boolean)
+  const grave=w.some(y=>/pico|cayó|oferta|poco|comparar|inflado/.test(y))
+  if(!grave&&apto(x))aus.push([g,x,Math.max(top,Math.floor(neto/(1+Math.max(S.rmin,35)/100))),q])
+  out.push([grave,g,[name(x)+(w.length?`<small class="r">⚠ ${w.join(', ')}</small>`:'')+(ya?`<small>ya tenés ${num(ya)}</small>`:''),m(top),num(q),m(c),m(venta)+`<small>no bajes de ${m(Math.ceil(c/q/(1-D.corte)))}</small>`,`<b class="g">${m(g)}</b><small>${pct(g/c)}</small>`,num(x.spd)],c])}
+ out.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);aus.sort((a,b)=>b[0]-a[0])
+ // lo que entra de verdad en tu oro, de la que más deja a la que menos
+ let gasto=0,suma=0,cuantos=0;for(const x of out)if(!x[0]&&gasto+x[3]<=gold){gasto+=x[3];suma+=x[1];cuantos++;x[2][0]+='<small class="g">✓ entra en tu oro</small>'}
  return `<h2>Comprar en Booty Bay, vender en la Horda</h2><p>La ganancia ya descuenta el ${Math.round(D.corte*100)}% de la Horda, pero no el depósito si no se vende. Lo dudoso va al final. Las baratas vuelan: confirmá el precio en el juego y no pases del tope.</p>
  <div class="f">${nro('gold','Oro que tengo')+nro('share','Máximo por objeto (%)')+nro('rmin','Ganancia mínima (%)')+idioma()}</div>${
  !D.ts_neutral?empty('Todavía no hay ninguna lectura de Booty Bay. Aparece sola cuando estén cargadas las claves de Blizzard.')
  :D.cubierto<43200?empty(`Ya leo los precios de Booty Bay, pero todavía no sé qué se vende de verdad. Llevo ${Math.floor(D.cubierto/3600)} de 12 horas midiendo ventas. Sin eso, la lista estaría llena de precios trampa que nadie paga.`)
- :`<p>Lectura de Booty Bay de hace ${ed<90?ed+' min':Math.round(ed/60)+' h'}.${out.length?` Sin contar lo dudoso, hay ${m(suma)} de ganancia posible.`:''}</p>`+(out.length?table(['Objeto','Pagar hasta','Unidades','Gastás','Vender a','Ganancia','Ventas por día'],out.slice(0,80).map(x=>x[2])):empty('Ahora nada cumple tus filtros. No comprar también es una decisión.'))}`}
+ :`<p>Lectura de Booty Bay de hace ${ed<90?ed+' min':Math.round(ed/60)+' h'}.${cuantos?` Con tus ${m(gold)} te alcanza para ${cuantos}: gastás ${m(gasto)} y ganás unos ${m(suma)} si se vende todo.`:''}</p>`+lista('bb','Buscala en vivo en el juego.','En Booty Bay: Auctionator, pestaña Shopping, Import, y pegá. El tope deja al menos 35% limpio y puede ser más alto que el "Pagar hasta" de abajo: así aparecen también las gangas recién publicadas.','BB',aus.slice(0,40).map(a=>a.slice(1)))+(out.length?table(['Objeto','Pagar hasta','Unidades','Gastás','Vender a','Ganancia','Ventas por día'],out.slice(0,80).map(x=>x[2])):empty('Ahora nada cumple tus filtros. No comprar también es una decisión.'))}`}
 
 function mias(){
  const f=S.fav.map(k=>I.get(k)).filter(Boolean)
@@ -148,23 +167,31 @@ function porHora(h){const dias={},hs={}
  for(const [t,p] of h){const d=new Date(t*1e3);(dias[d.toDateString()]??=[]).push([d.getHours(),p])}
  for(const v of Object.values(dias))if(v.length>=6){const a=v.reduce((s,x)=>s+x[1],0)/v.length;for(const [o,p] of v)(hs[o]??=[]).push(p/a-1)}
  return Object.entries(hs).filter(x=>x[1].length>=3).map(([o,v])=>[+o,med(v)])}
+// Cada día contra la mediana de su semana, para que una suba o baja general no parezca un patrón.
+const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado']
+function porDia(p){
+ const u={};for(const [t,y] of p)(u[new Date(t*1e3).toLocaleDateString('sv')]??=[]).push(y)
+ const l=Object.entries(u).sort().map(([f,v])=>[Date.parse(f+'T12:00')/864e5,med(v)]),o={}
+ for(const [f,y] of l){const c=l.filter(z=>Math.abs(z[0]-f)<3.5);if(c.length>=5)(o[new Date(f*864e5).getDay()]??=[]).push(y/med(c.map(z=>z[1]))-1)}
+ const r=Object.entries(o).filter(x=>x[1].length>=2).map(([d,v])=>[+d,med(v),v.length]);return r.length==7?r.sort((a,b)=>b[1]-a[1]):[]}
 async function abrir(k){
  const x=I.get(k),d=$('#d');let z;d.innerHTML='<p>Cargando historial…</p>';if(!d.open)d.showModal()
  try{const r=await fetch(`datos/${k%D.partes}.json?${D.ts}`);if(!r.ok)throw 0;z=(await r.json())[k]}catch(e){d.innerHTML='<p>No pude bajar el historial. Probá de nuevo en un rato.</p><button class="b" data-x>Cerrar</button>';return}
  const hs=z.h.map(([i,...r])=>[D.th[i],...r,0]),all=z.d.map(([i,...r])=>[D.td[i],...r,1]).concat(hs),h=porHora(hs),top=[...h].sort((a,b)=>b[1]-a[1]),hh=a=>a.map(y=>`${y[0]} h (${pct(y[1])})`).join(', ')
- const corte=[];let ac=0;for(const [u,n] of z.l){ac+=n;corte.push([m(u),num(n),num(ac)])}
+ const pd=porDia(all),ev=(D.eventos||[]).filter(e=>e.g==x.g);const corte=[];let ac=0;for(const [u,n] of z.l){ac+=n;corte.push([m(u),num(n),num(ac)])}
  const neto=x.min&&(x.min-1)*(1-D.corte)
  const senal=x.vs==null?`<b>Todavía no sé si está caro o barato.</b> ${x.dias<D.min_dias?`Tengo ${x.dias} de ${D.min_dias} días de este objeto.`:'Ahora no hay ninguna publicada o falta historial.'}`
   :x.vs>=.1?`<b>Está ${pct(x.vs)} sobre lo habitual.</b> Si lo tenés, es buen momento para vender. Para comprar, mejor esperar.`
   :x.vs<=-.1?`<b>Está ${pct(x.vs)} respecto de lo habitual.</b> Si lo tenés, conviene esperar. Para comprar está barato, pero mirá el gráfico: si viene cayendo hace días, puede seguir.`
   :`<b>Está en su precio habitual.</b> No hay ventaja clara ni para comprar ni para vender.`
  d.innerHTML=`<div class="top"><div><h2>${esc(S.lang=='en'?x.en:x.es)}</h2><p>${esc(S.lang=='en'?x.es:x.en)}</p></div><button class="b" data-x>Cerrar</button></div>
- <p class="sig">${senal}</p>
+ <p class="sig">${senal}${ev.map(e=>`<br><small>Ojo, ${esc(e.x)}. El precio habitual cuenta solo desde ahí.</small>`).join('')}</p>
  <div class="k"><div><strong>${m(x.min)}</strong>la más barata</div><div><strong>${m(x.ref)}</strong>habitual (14 días)</div><div><strong>${num(x.qty)}</strong>publicadas</div><div><strong>${num(x.spd)}</strong>ventas por día, estimadas</div></div>
  <div class="row" id="rg">${[[1,'24 h'],[7,'7 días'],[30,'30 días'],[0,'Todo']].map(([n,t])=>`<button class="b" data-r="${n}" aria-pressed="${R==n}">${t}</button>`).join('')}</div>
  <div id="gr"></div>
  <div class="two"><div><h3>Qué hay publicado ahora</h3>${corte.length?`<table><thead><tr><th>Precio c/u</th><th>Unidades</th><th>Acumulado</th></tr></thead><tbody>${corte.slice(0,10).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table><p style="margin-top:10px">Si publicás 1 cobre abajo, te quedan ${m(neto)} por unidad después de la comisión.${x.v?` El vendedor paga ${m(x.v)}.`:''}</p>`:'<p>Nada en la última lectura.</p>'}</div>
  <div><h3>A qué hora conviene</h3>${h.length>=12?`<p>Más caro, para vender: ${hh(top.slice(0,3))}.</p><p>Más barato, para comprar: ${hh(top.slice(-3).reverse())}.</p><p>Comparado con el promedio de cada día, en tu hora local.</p>`:'<p>Hacen falta al menos 3 días con lecturas a distintas horas.</p>'}
+ <h3>Qué día conviene</h3>${pd.length?`<p>Más caro, para vender: ${pd.slice(0,2).map(y=>`${DIAS[y[0]]} (${pct(y[1])})`).join(', ')}.</p><p>Más barato, para comprar: ${pd.slice(-2).reverse().map(y=>`${DIAS[y[0]]} (${pct(y[1])})`).join(', ')}.</p><p>Con ${Math.min(...pd.map(y=>y[2]))} semanas de datos. ${pd[0][1]-pd.at(-1)[1]<.1?'La diferencia es chica: después de la comisión casi no deja.':'Con pocas semanas es una pista, no una regla.'}</p>`:'<p>Hacen falta unas 2 semanas de lecturas para comparar días.</p>'}
  <h3>Seguirlo</h3><div class="row"><button class="b" id="fav" aria-pressed="${S.fav.includes(k)}">${S.fav.includes(k)?'Siguiendo':'Seguir'}</button></div>
  <form id="cmp" class="f"><label>Compré (unidades)<input id="c-q" type="number" inputmode="numeric" min="1" step="1" required></label><label>Pagué c/u (en silver)<input id="c-p" type="number" inputmode="decimal" min="0.01" step="0.01" required></label><button class="b" style="align-self:end">Anotar compra</button></form></div></div>`
  const pinta=()=>{const c=R?D.ts-R*86400:0,p=all.filter(y=>y[0]>=c);$('#gr').innerHTML=p.length>1?'<svg id="ln" role="img" aria-label="Precio de mercado en el tiempo"></svg><p id="tip">Tocá el gráfico para ver cada lectura.</p>':'<p class="empty">Todavía no hay lecturas suficientes para el gráfico.</p>';if(p.length>1)grafico(p,x.ref)}
@@ -182,6 +209,10 @@ document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let t
   const n=Math.min(v.q,Math.floor(+u)),s=n>0&&prompt('¿A cuánto cada una, en silver? (3g 20s = 320)');const p=+String(s||'').replace(',','.')
   if(!(n>0)||!(p>0))return
   S.ven.push({k:v.k,q:n,p:v.p,s:Math.round(p*100),t:Date.now()});v.q-=n;if(!v.q)S.inv.splice(i,1);draw()}
+ else if(t=c('[data-copiar]')){const id=t.dataset.copiar,x=LISTAS[id],z=$('#cp-'+id),b=t.textContent
+  z.innerHTML='<label style="display:block;margin-top:12px;font-size:14px;color:var(--mut)">Si no se copió sola, copiala de acá<textarea readonly rows="3" style="width:100%;font:13px/1.4 monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:4px"></textarea></label>';const a=z.querySelector('textarea');a.value=x
+  const ok=()=>{t.textContent='Copiada. Pegala en Auctionator';setTimeout(()=>t.textContent=b,4e3)}
+  if(navigator.clipboard)navigator.clipboard.writeText(x).then(ok,()=>a.select());else a.select()}
  else if(c('#mas')){lim+=100;draw()}})
 $('#d').addEventListener('close',()=>{if(D&&S.tab=='mias')draw()})
 document.addEventListener('input',e=>{if(e.target.id=='f-q'){S.q=e.target.value;lim=60;const x=document.createElement('div');x.innerHTML=merc();$('#lista').innerHTML=x.querySelector('#lista').innerHTML}})

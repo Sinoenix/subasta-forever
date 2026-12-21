@@ -7,6 +7,8 @@ from recolector import ESTADO, UTC3, horas, leer_gz, lectura
 
 PARTES = 64
 NIVELES = 25
+# Parches que cambiaron para siempre lo que vale un grupo: su precio habitual se calcula solo desde ahi.
+EVENTOS = [{"t": 1797555840, "g": "hierbas", "x": "parche del 17/12: cada planta da el doble de hierbas"}]
 
 
 def grupo(en, cls, sub):
@@ -57,9 +59,12 @@ def main(d, out):
     filas, partes = [], [dict() for _ in range(PARTES)]
     for k in sorted(set(H) | set(D)):
         pts = [tuple(H[k][j:j + 4]) for j in range(0, len(H[k]), 4)]
+        en, es, cls, sub, vendor = items.get(str(k), ["", "", "", "", 0])
+        g = grupo(en, cls, sub)
+        corte = max([desde] + [e["t"] for e in EVENTOS if e["g"] == g and e["t"] <= ult])
         dias = defaultdict(list)
         for i, m, _, _ in pts:
-            if tss[int(i)] >= desde:
+            if tss[int(i)] >= corte:
                 dias[(tss[int(i)] - UTC3) // 86400].append(m)
         n = sum(map(len, dias.values()))
         ref = statistics.median(statistics.median(v) for v in dias.values()) if len(dias) >= S.MIN_DAYS and n >= S.MIN_SNAPS else None
@@ -69,8 +74,7 @@ def main(d, out):
             c = min(pts, key=lambda p: abs(ult - tss[int(p[0])] - h * 3600), default=None)
             return round(c[1]) if c and abs(ult - tss[int(c[0])] - h * 3600) <= h * 540 else None
         ahora = pts[-1] if pts and tss[int(pts[-1][0])] == ult else None
-        en, es, cls, sub, vendor = items.get(str(k), ["", "", "", "", 0])
-        filas.append([k, en or "Objeto #%d" % k, es or en or "Objeto #%d" % k, grupo(en, cls, sub), vendor,
+        filas.append([k, en or "Objeto #%d" % k, es or en or "Objeto #%d" % k, g, vendor,
                       round(ahora[2]) if ahora else None, round(ahora[1]) if ahora else None,
                       round(ahora[3]) if ahora else 0, ref and round(ref), len(dias),
                       round(sold[k] / cov * 86400, 1) if cov >= 43200 else None, hace(24), hace(168)])
@@ -98,7 +102,7 @@ def main(d, out):
     guardar("resumen.json", {"ts": ult, "lecturas": len(tss), "dias": len({(t - UTC3) // 86400 for t in tss}) + len(dts),
             "min_dias": S.MIN_DAYS, "min_lecturas": S.MIN_SNAPS, "corte": S.DEFAULTS["corte"], "cubierto": cov,
             "partes": PARTES, "th": tss, "td": dts, "filas": filas, "ofertas": ofertas,
-            "rutas": rutas, "ts_neutral": neu["ts"]})
+            "rutas": rutas, "eventos": EVENTOS, "ts_neutral": neu["ts"]})
     for i, p in enumerate(partes):
         guardar("%d.json" % i, p)
     print("%d objetos, %d lecturas, %d dias resumidos" % (len(filas), len(tss), len(dts)))
