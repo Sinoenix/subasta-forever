@@ -20,7 +20,7 @@ concurrency:
 jobs:
   juntar:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     env:
       URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
     steps:
@@ -53,7 +53,20 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+      # Publicar falla de vez en cuando del lado de GitHub: se prueba hasta tres veces.
       - if: steps.armar.outcome == 'success'
+        id: pub1
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.pub1.outcome == 'failure'
+        run: sleep 25
+      - if: steps.pub1.outcome == 'failure'
+        id: pub2
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.pub2.outcome == 'failure'
+        run: sleep 45
+      - if: steps.pub2.outcome == 'failure'
         uses: actions/deploy-pages@v4
       - name: Pedir la proxima lectura
         if: always() && steps.leer.outputs.claves != 'no'
