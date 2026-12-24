@@ -38,7 +38,7 @@ export function opciones(min = S.min, ganas = S.ganas) {
     o.push({ id: 'fab' + f.i, tipo: 'fabricar', f, veces, total: f.gana * veces, gasto: f.c * veces, conf: f.w.length ? .45 : .7, min: 10 })
   }
   // la app aprende: si tus cuentas dan más o menos que lo estimado, se corrige
-  for (const m of o) { const k = S.ses.filter(s => s.tipo === m.tipo && s.est > 0).slice(-6); m.aj = k.length >= 2 ? C.tope(.4, 1.6, k.reduce((s, x) => s + x.real / x.est, 0) / k.length) : 1; m.total *= m.aj }
+  for (const m of o) { const k = S.ses.filter(s => s.tipo === m.tipo && s.est > 0 && s.f - s.t > 600).slice(-6); m.aj = k.length >= 2 ? C.tope(.4, 1.6, k.reduce((s, x) => s + x.real / x.est, 0) / k.length) : 1; m.total *= m.aj }
   return o.sort((a, b) => b.total * b.conf - a.total * a.conf)
 }
 
