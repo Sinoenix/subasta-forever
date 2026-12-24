@@ -2,10 +2,26 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>La Hermandad del Oro</title><meta name="robots" content="noindex"><meta name="theme-color" content="#1a161c"><meta name="description" content="Oro en WoW Forever: qué farmear, qué comprar y a cuánto vender, con precios de cada hora.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="arte/icono192.png"><link rel="apple-touch-icon" href="arte/icono192.png">
-<link rel="preload" href="letras/grenze.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="letras/alegreya-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="v/__V__/estilo.css"></head>
-<body><div id="app" hidden><header class="cab"><button class="marca" data-a="puerta" aria-label="La Hermandad del Oro"><img src="arte/escudo_c.webp" alt="" width="50" height="50"><span>La Hermandad del Oro</span></button><button class="quien" data-a="pj" id="quien"></button></header>
+<style>html{background:#141116}body{margin:0;color:#efe6d6;font-family:system-ui,sans-serif}#carga{position:fixed;top:0;right:0;bottom:0;left:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:#141116;line-height:1.4}#carga img{width:150px;height:150px}#carga p{max-width:340px;margin:14px 0 0}#carga button{margin-top:18px;padding:14px 26px;font:600 18px system-ui,sans-serif;color:#ffedc4;background:#8f1d16;border:2px solid #dba545;border-radius:8px}#carga small{display:block;margin-top:16px;color:#b5a898;word-break:break-word}</style>
+<script>
+// Si algo no carga, se arregla solo una vez (borra lo guardado y vuelve a pedir todo) y, si no alcanza, lo dice en vez de quedar en negro.
+(function(){
+  var listo=false,falla='',d=document
+  function lim(sigue){var n=1,fin=function(){if(--n===0)sigue()};setTimeout(function(){n=1;fin()},3000)
+    try{if(navigator.serviceWorker){n++;navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}).then(fin,fin)}}catch(e){fin()}
+    try{if(window.caches){n++;caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}).then(fin,fin)}}catch(e){fin()}fin()}
+  function denuevo(){var ya=false;lim(function(){if(!ya){ya=true;location.replace(location.pathname+'?r='+Date.now()+location.hash)}})}
+  function yaProbo(){try{if(sessionStorage.hdoR)return true;sessionStorage.hdoR='1';return false}catch(e){return /[?&]r=/.test(location.search)}}
+  function avisar(){if(listo)return;var c=d.getElementById('carga');if(!c)return;c.innerHTML='<p><b>No terminó de abrir</b></p><p>Tocá el botón para bajarla de nuevo. No se borra nada de lo tuyo.</p><button type="button">Abrir de nuevo</button><small></small>';c.querySelector('button').onclick=denuevo;c.querySelector('small').textContent=falla+' '+navigator.userAgent.replace(/^Mozilla\/5.0 /,'')}
+  window.__listo=function(){listo=true;try{delete sessionStorage.hdoR}catch(e){}var c=d.getElementById('carga');if(c)c.parentNode.removeChild(c)}
+  window.addEventListener('error',function(e){if(listo)return;var t=e.target,u=t&&(t.src||t.href);if(u&&!/SCRIPT|LINK/.test(t.tagName))return;falla=falla||(u?'No bajó '+u.split('/').pop():(e.message||'')+' '+(e.lineno||'')+':'+(e.colno||''));if(yaProbo())avisar();else denuevo()},true)
+  setTimeout(avisar,20000)
+})()
+</script>
+<link rel="stylesheet" href="estilo.css?v=__V__"></head>
+<body><div id="carga"><img src="arte/escudo.webp" alt="" width="150" height="150"><p>Abriendo la puerta…</p></div>
+<div id="app" hidden><header class="cab"><button class="marca" data-a="puerta" aria-label="La Hermandad del Oro"><img src="arte/escudo_c.webp" alt="" width="50" height="50"><span>La Hermandad del Oro</span></button><button class="quien" data-a="pj" id="quien"></button></header>
 <div class="barra" id="barra"></div><nav id="nav" aria-label="Secciones"></nav><main id="v"></main></div>
 <div id="puerta" hidden></div><dialog id="vent" aria-live="polite"></dialog><div id="aviso" role="status"></div>
 <noscript><p style="padding:24px">Esta página necesita JavaScript.</p></noscript>
-<script src="v/__V__/lua.js"></script><script type="module" src="v/__V__/app.js"></script></body></html>
+<script defer src="app.js?v=__V__"></script></body></html>

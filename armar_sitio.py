@@ -212,16 +212,15 @@ def copiar_juego(juego, out, guardar):
 
 
 def copiar_web(out):
-    """El codigo va en una carpeta con la huella de su contenido: asi el navegador nunca mezcla versiones."""
+    """web/app son las fuentes; se publica lo que arma web/armar.sh: un solo app.js y un solo estilo.css, siempre con el mismo nombre.
+    Asi una portada vieja guardada en el celular nunca pide un archivo que ya no existe."""
     web = os.path.join(AQUI, "web")
-    lua = os.path.join(AQUI, "juego", "lua.js")                # el mismo lector de archivos que usa el generador
-    v = huella(os.path.join(web, "app", "**"), lua)
+    v = huella(*(os.path.join(web, n) for n in ("app.js", "estilo.css", "index.html", "sw.js")))
     for n in os.listdir(web):
         o = os.path.join(web, n)
-        if n == "app":
-            shutil.copytree(o, os.path.join(out, "v", v))
-            shutil.copy(lua, os.path.join(out, "v", v))
-        elif os.path.isdir(o):
+        if n in ("app", "armar.sh"):
+            continue
+        if os.path.isdir(o):
             shutil.copytree(o, os.path.join(out, n))
         else:
             with open(o, "rb") as f:

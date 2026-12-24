@@ -1,5 +1,6 @@
 // Lee los archivos que los addons dejan en la PC (SavedVariables). Todo pasa en el navegador: no se sube nada a ningún lado.
-import { S, L, abrirPerfil, guardarYa, H } from './base.js'
+import Lua from '../../juego/lua.js'
+import { S, abrirPerfil, guardarYa, H } from './base.js'
 const CL = { DRUID: 'druida', WARRIOR: 'guerrero', HUNTER: 'cazador', MAGE: 'mago', ROGUE: 'picaro', WARLOCK: 'brujo', SHAMAN: 'chaman', PALADIN: 'paladin', PRIEST: 'sacerdote' }
 const PR = { 129: 'auxilios', 164: 'herreria', 165: 'peleteria', 171: 'alquimia', 182: 'herboristeria', 185: 'cocina', 186: 'mineria', 197: 'sastreria', 202: 'ingenieria', 333: 'encantamiento', 356: 'pesca', 393: 'desuello' }
 const val = o => Array.isArray(o) ? o : Object.values(o || {}), corto = n => String(n).split('-')[0]
@@ -37,8 +38,8 @@ function syndicator(db) {
 }
 // Devuelve el resumen, o null si el archivo no es de los que sirven
 export function leerAddon(texto) {
-  if (/^ForeverProfiteerDB\s*=/m.test(texto)) { const x = self.Lua.leerGuardado(texto, ['ForeverProfiteerDB']).ForeverProfiteerDB; return x?.ledger ? forever(x) : null }
-  if (/^SYNDICATOR_DATA\s*=/m.test(texto)) { const x = self.Lua.leerGuardado(texto, ['SYNDICATOR_DATA']).SYNDICATOR_DATA; return x?.Characters ? syndicator(x) : null }
+  if (/^ForeverProfiteerDB\s*=/m.test(texto)) { const x = Lua.leerGuardado(texto, ['ForeverProfiteerDB']).ForeverProfiteerDB; return x?.ledger ? forever(x) : null }
+  if (/^SYNDICATOR_DATA\s*=/m.test(texto)) { const x = Lua.leerGuardado(texto, ['SYNDICATOR_DATA']).SYNDICATOR_DATA; return x?.Characters ? syndicator(x) : null }
   return null
 }
 export function aplicar(imp) {

@@ -1,6 +1,7 @@
 // Arranque, navegación y clics. Cada botón dice qué hace con data-a="accion:dato".
+import './viejos.js'
 import { preparar } from './calculo.js'
-import { $, $$, A, V, G, S, H, L, ponerG, abrirPerfil, guardar, guardarYa, avanzado, pj, med, clase, hace, esc, aviso, cerrar, pedir, ventana, boton, PERFILES } from './base.js'
+import { $, $$, A, V, G, S, H, L, mon, dia, ponerG, abrirPerfil, guardar, guardarYa, avanzado, pj, med, clase, hace, esc, aviso, cerrar, pedir, ventana, boton, PERFILES } from './base.js'
 import { pintarMapas } from './mapa.js'
 import './mision.js'
 import './farmear.js'
@@ -34,7 +35,7 @@ function dibujar(como) {
 A.redibujar = () => dibujar(); A.ir = k => { S.tab = k; if (k === 'mas') S.vista.ms = ''; return 'arriba' }; A.modo = m => { S.modo = m }; A.cerrar = () => { cerrar(); return false }
 
 addEventListener('click', async e => {
-  const b = e.target.closest('[data-a]'); if (!b) { const d = $('#vent'); if (e.target === d) cerrar(); const g = e.target.closest('[data-dia]'); if (g) { const [f, v] = g.dataset.dia.split('|'), { mon, dia } = await import('./base.js'); $('#ddia').innerHTML = `${dia(Date.parse(f + 'T12:00') / 1e3)}: <b>${mon(+v)}</b>` } return }
+  const b = e.target.closest('[data-a]'); if (!b) { const d = $('#vent'); if (e.target === d) cerrar(); const g = e.target.closest('[data-dia]'); if (g) { const [f, v] = g.dataset.dia.split('|'); $('#ddia').innerHTML = `${dia(Date.parse(f + 'T12:00') / 1e3)}: <b>${mon(+v)}</b>` } return }
   const [a, ...r] = b.dataset.a.split(':'), f = A[a]; if (!f) return; const x = await f(r.join(':'), b); if (S) guardar(); if (x === false) return
   if (x === 'fondo') { if (!$('#vent').open) dibujar(); else pend = true; return } dibujar(x)
 })
@@ -71,5 +72,5 @@ async function arrancar() {
   if (H.perfil && PERFILES[H.perfil]) { abrirPerfil(H.perfil); document.documentElement.dataset.perfil = H.perfil; $('#app').hidden = false; dibujar() } else mostrarPuerta()
   await cargar(); if (S && !S.pjs.length && !$('#app').hidden && $('#puerta').hidden) A.pjNuevo()
 }
-arrancar(); setInterval(cargar, 3e5); addEventListener('visibilitychange', () => { if (!document.hidden) cargar(); else guardarYa() })
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {})
+arrancar(); window.__listo && window.__listo(); setInterval(cargar, 3e5); addEventListener('visibilitychange', () => { if (!document.hidden) cargar(); else guardarYa() })
+if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => {}), 4000))
