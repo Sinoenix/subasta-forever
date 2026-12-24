@@ -1,0 +1,1772 @@
+{
+ "113": {
+  "codigos": [
+   200,
+   200
+  ],
+  "claves": [
+   "_links",
+   "auctions",
+   "commodities",
+   "id",
+   "name",
+   "ruleset"
+  ],
+  "equipo": 162115,
+  "materiales": 108532,
+  "con_variante": 69022,
+  "solo_modificadores": 18705,
+  "bonus": [
+   [
+    "0",
+    18705
+   ],
+   [
+    "12718",
+    2453
+   ],
+   [
+    "12729",
+    2081
+   ],
+   [
+    "12720",
+    2079
+   ],
+   [
+    "12751",
+    2046
+   ],
+   [
+    "12731",
+    1796
+   ],
+   [
+    "12727",
+    1749
+   ],
+   [
+    "12721",
+    1721
+   ],
+   [
+    "12728",
+    1684
+   ],
+   [
+    "12722",
+    1659
+   ],
+   [
+    "12719",
+    1653
+   ],
+   [
+    "12730",
+    1601
+   ],
+   [
+    "12732",
+    1578
+   ],
+   [
+    "12745",
+    1520
+   ],
+   [
+    "12733",
+    1450
+   ],
+   [
+    "12752",
+    1440
+   ],
+   [
+    "12735",
+    1411
+   ],
+   [
+    "12723",
+    1357
+   ],
+   [
+    "12724",
+    1289
+   ],
+   [
+    "12749",
+    1151
+   ],
+   [
+    "12725",
+    1150
+   ],
+   [
+    "12726",
+    1150
+   ],
+   [
+    "12746",
+    1142
+   ],
+   [
+    "12748",
+    1067
+   ],
+   [
+    "12747",
+    969
+   ],
+   [
+    "12734",
+    901
+   ],
+   [
+    "12759",
+    883
+   ],
+   [
+    "12753",
+    860
+   ],
+   [
+    "12743",
+    812
+   ],
+   [
+    "12741",
+    798
+   ],
+   [
+    "12755",
+    784
+   ],
+   [
+    "12744",
+    740
+   ],
+   [
+    "12742",
+    716
+   ],
+   [
+    "12750",
+    687
+   ],
+   [
+    "12754",
+    671
+   ],
+   [
+    "12740",
+    659
+   ],
+   [
+    "12736",
+    601
+   ],
+   [
+    "12761",
+    526
+   ],
+   [
+    "12756",
+    516
+   ],
+   [
+    "12758",
+    435
+   ],
+   [
+    "12760",
+    412
+   ],
+   [
+    "12757",
+    395
+   ],
+   [
+    "12920",
+    212
+   ],
+   [
+    "12917",
+    204
+   ],
+   [
+    "12919",
+    174
+   ],
+   [
+    "12918",
+    109
+   ],
+   [
+    "12906",
+    85
+   ],
+   [
+    "12908",
+    76
+   ],
+   [
+    "12738",
+    75
+   ],
+   [
+    "12737",
+    74
+   ],
+   [
+    "12913",
+    70
+   ],
+   [
+    "12739",
+    69
+   ],
+   [
+    "12910",
+    69
+   ],
+   [
+    "12916",
+    67
+   ],
+   [
+    "12915",
+    65
+   ],
+   [
+    "12912",
+    63
+   ],
+   [
+    "12914",
+    49
+   ],
+   [
+    "12911",
+    48
+   ],
+   [
+    "12907",
+    46
+   ],
+   [
+    "12905",
+    38
+   ],
+   [
+    "12909",
+    25
+   ],
+   [
+    "12691",
+    14
+   ],
+   [
+    "13062",
+    10
+   ],
+   [
+    "13060",
+    7
+   ],
+   [
+    "13057",
+    6
+   ],
+   [
+    "12689",
+    5
+   ],
+   [
+    "12688",
+    5
+   ],
+   [
+    "13024",
+    4
+   ],
+   [
+    "13059",
+    4
+   ],
+   [
+    "13022",
+    4
+   ],
+   [
+    "13029",
+    3
+   ],
+   [
+    "13006",
+    3
+   ],
+   [
+    "13023",
+    3
+   ],
+   [
+    "13002",
+    3
+   ],
+   [
+    "13005",
+    2
+   ],
+   [
+    "13012",
+    2
+   ],
+   [
+    "13021",
+    2
+   ],
+   [
+    "13020",
+    2
+   ],
+   [
+    "13093",
+    2
+   ],
+   [
+    "13046",
+    2
+   ]
+  ],
+  "mods": [
+   [
+    "28",
+    39704
+   ]
+  ],
+  "tiempos": [
+   [
+    "LONG",
+    156960
+   ],
+   [
+    "VERY_LONG",
+    55805
+   ],
+   [
+    "MEDIUM",
+    44648
+   ],
+   [
+    "SHORT",
+    13234
+   ]
+  ],
+  "ej_con": [
+   {
+    "id": 629082821,
+    "item": {
+     "id": 15374,
+     "context": 1,
+     "bonus_lists": [
+      12720
+     ],
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5255
+      }
+     ]
+    },
+    "buyout": 8900,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629085518,
+    "item": {
+     "id": 252896,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5247
+      }
+     ]
+    },
+    "buyout": 1800,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629087609,
+    "item": {
+     "id": 15499,
+     "context": 1,
+     "bonus_lists": [
+      12729
+     ],
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5254
+      }
+     ]
+    },
+    "buyout": 1613,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629087996,
+    "item": {
+     "id": 15017,
+     "bonus_lists": [
+      12730
+     ],
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5254
+      }
+     ]
+    },
+    "buyout": 917,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629089017,
+    "item": {
+     "id": 15436,
+     "context": 1,
+     "bonus_lists": [
+      12733
+     ],
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5241
+      }
+     ]
+    },
+    "buyout": 17500,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629092270,
+    "item": {
+     "id": 17683,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5251
+      }
+     ]
+    },
+    "buyout": 14749,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629094009,
+    "item": {
+     "id": 7531,
+     "bonus_lists": [
+      12732
+     ]
+    },
+    "buyout": 57208,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629094722,
+    "item": {
+     "id": 4568,
+     "context": 1,
+     "bonus_lists": [
+      12719
+     ],
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5249
+      }
+     ]
+    },
+    "buyout": 9800,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629095278,
+    "item": {
+     "id": 2988,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5249
+      }
+     ]
+    },
+    "buyout": 499,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629096108,
+    "item": {
+     "id": 15507,
+     "context": 1,
+     "bonus_lists": [
+      12724
+     ],
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5254
+      }
+     ]
+    },
+    "buyout": 9900,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629096549,
+    "item": {
+     "id": 273103,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5246
+      }
+     ]
+    },
+    "buyout": 265000,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629096573,
+    "item": {
+     "id": 14166,
+     "context": 1,
+     "bonus_lists": [
+      12730
+     ],
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5249
+      }
+     ]
+    },
+    "buyout": 2080,
+    "quantity": 1,
+    "time_left": "SHORT"
+   }
+  ],
+  "ej_solo": [
+   {
+    "id": 629085518,
+    "item": {
+     "id": 252896,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5247
+      }
+     ]
+    },
+    "buyout": 1800,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629092270,
+    "item": {
+     "id": 17683,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5251
+      }
+     ]
+    },
+    "buyout": 14749,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629095278,
+    "item": {
+     "id": 2988,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5249
+      }
+     ]
+    },
+    "buyout": 499,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629096549,
+    "item": {
+     "id": 273103,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5246
+      }
+     ]
+    },
+    "buyout": 265000,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629096900,
+    "item": {
+     "id": 4706,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5249
+      }
+     ]
+    },
+    "buyout": 1095,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629097117,
+    "item": {
+     "id": 6566,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5249
+      }
+     ]
+    },
+    "buyout": 30435,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629100032,
+    "item": {
+     "id": 1318,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5249
+      }
+     ]
+    },
+    "buyout": 102595,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629101604,
+    "item": {
+     "id": 16722,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5248
+      }
+     ]
+    },
+    "buyout": 115400,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629102560,
+    "item": {
+     "id": 4729,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 4522
+      }
+     ]
+    },
+    "buyout": 3090,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629103642,
+    "item": {
+     "id": 264230,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5251
+      }
+     ]
+    },
+    "buyout": 27500,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629104094,
+    "item": {
+     "id": 8299,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5251
+      }
+     ]
+    },
+    "buyout": 17499,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629107342,
+    "item": {
+     "id": 215373,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5247
+      }
+     ]
+    },
+    "buyout": 1300,
+    "quantity": 1,
+    "time_left": "SHORT"
+   }
+  ],
+  "ej_equipo": [
+   {
+    "id": 629081261,
+    "item": {
+     "id": 8402
+    },
+    "buyout": 1545,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629081400,
+    "item": {
+     "id": 264072
+    },
+    "buyout": 2907,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629081961,
+    "item": {
+     "id": 264072
+    },
+    "buyout": 2907,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629082289,
+    "item": {
+     "id": 11166
+    },
+    "buyout": 490999,
+    "quantity": 1,
+    "time_left": "SHORT"
+   }
+  ],
+  "ej_mat": [
+   {
+    "id": 629080422,
+    "item": {
+     "id": 1081
+    },
+    "quantity": 1,
+    "unit_price": 50,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629082720,
+    "item": {
+     "id": 7079
+    },
+    "quantity": 1,
+    "unit_price": 6600,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629083468,
+    "item": {
+     "id": 17057
+    },
+    "quantity": 23,
+    "unit_price": 30006,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629083774,
+    "item": {
+     "id": 7080
+    },
+    "quantity": 1,
+    "unit_price": 39000,
+    "time_left": "SHORT"
+   }
+  ],
+  "lm": [
+   "Thu, 24 Dec 2026 00:16:03 GMT",
+   "Thu, 24 Dec 2026 00:16:03 GMT"
+  ]
+ },
+ "116": {
+  "codigos": [
+   200,
+   200
+  ],
+  "claves": [
+   "_links",
+   "auctions",
+   "commodities",
+   "id",
+   "name",
+   "ruleset"
+  ],
+  "equipo": 11494,
+  "materiales": 19036,
+  "con_variante": 3916,
+  "solo_modificadores": 1493,
+  "bonus": [
+   [
+    "0",
+    1493
+   ],
+   [
+    "12720",
+    105
+   ],
+   [
+    "12751",
+    103
+   ],
+   [
+    "12718",
+    101
+   ],
+   [
+    "12719",
+    100
+   ],
+   [
+    "12730",
+    98
+   ],
+   [
+    "12731",
+    97
+   ],
+   [
+    "12729",
+    95
+   ],
+   [
+    "12752",
+    83
+   ],
+   [
+    "12747",
+    79
+   ],
+   [
+    "12732",
+    79
+   ],
+   [
+    "12725",
+    73
+   ],
+   [
+    "12724",
+    71
+   ],
+   [
+    "12721",
+    68
+   ],
+   [
+    "12749",
+    68
+   ],
+   [
+    "12733",
+    66
+   ],
+   [
+    "12745",
+    65
+   ],
+   [
+    "12722",
+    64
+   ],
+   [
+    "12727",
+    62
+   ],
+   [
+    "12728",
+    60
+   ],
+   [
+    "12743",
+    55
+   ],
+   [
+    "12726",
+    53
+   ],
+   [
+    "12744",
+    50
+   ],
+   [
+    "12753",
+    48
+   ],
+   [
+    "12742",
+    45
+   ],
+   [
+    "12750",
+    45
+   ],
+   [
+    "12740",
+    43
+   ],
+   [
+    "12723",
+    43
+   ],
+   [
+    "12741",
+    42
+   ],
+   [
+    "12746",
+    41
+   ],
+   [
+    "12748",
+    41
+   ],
+   [
+    "12755",
+    36
+   ],
+   [
+    "12734",
+    35
+   ],
+   [
+    "12754",
+    35
+   ],
+   [
+    "12735",
+    33
+   ],
+   [
+    "12736",
+    30
+   ],
+   [
+    "12759",
+    30
+   ],
+   [
+    "12756",
+    18
+   ],
+   [
+    "12760",
+    14
+   ],
+   [
+    "12917",
+    13
+   ],
+   [
+    "12920",
+    12
+   ],
+   [
+    "12919",
+    11
+   ],
+   [
+    "12758",
+    10
+   ],
+   [
+    "12757",
+    9
+   ],
+   [
+    "12908",
+    9
+   ],
+   [
+    "12918",
+    7
+   ],
+   [
+    "12906",
+    7
+   ],
+   [
+    "12911",
+    7
+   ],
+   [
+    "12738",
+    7
+   ],
+   [
+    "12910",
+    7
+   ],
+   [
+    "12916",
+    6
+   ],
+   [
+    "12761",
+    6
+   ],
+   [
+    "12737",
+    5
+   ],
+   [
+    "12913",
+    5
+   ],
+   [
+    "12912",
+    4
+   ],
+   [
+    "12915",
+    4
+   ],
+   [
+    "12739",
+    4
+   ],
+   [
+    "12905",
+    3
+   ],
+   [
+    "12909",
+    3
+   ],
+   [
+    "12914",
+    2
+   ],
+   [
+    "13056",
+    2
+   ],
+   [
+    "12907",
+    2
+   ],
+   [
+    "13026",
+    1
+   ],
+   [
+    "13055",
+    1
+   ],
+   [
+    "13006",
+    1
+   ],
+   [
+    "13057",
+    1
+   ]
+  ],
+  "mods": [
+   [
+    "28",
+    2179
+   ]
+  ],
+  "tiempos": [
+   [
+    "LONG",
+    17044
+   ],
+   [
+    "VERY_LONG",
+    7325
+   ],
+   [
+    "MEDIUM",
+    4854
+   ],
+   [
+    "SHORT",
+    1307
+   ]
+  ],
+  "ej_con": [
+   {
+    "id": 629086614,
+    "item": {
+     "id": 273096,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5249
+      }
+     ]
+    },
+    "buyout": 287100,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629087632,
+    "item": {
+     "id": 273105,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5249
+      }
+     ]
+    },
+    "buyout": 98999,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629090499,
+    "item": {
+     "id": 273105,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5249
+      }
+     ]
+    },
+    "buyout": 98999,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629106153,
+    "item": {
+     "id": 10113,
+     "context": 1,
+     "bonus_lists": [
+      12743
+     ],
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5251
+      }
+     ]
+    },
+    "buyout": 179999,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629111376,
+    "item": {
+     "id": 10381,
+     "context": 1,
+     "bonus_lists": [
+      12727
+     ],
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5248
+      }
+     ]
+    },
+    "buyout": 82200,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629115489,
+    "item": {
+     "id": 14917,
+     "bonus_lists": [
+      12728
+     ]
+    },
+    "buyout": 32000,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629137133,
+    "item": {
+     "id": 8194,
+     "bonus_lists": [
+      12729
+     ]
+    },
+    "buyout": 14098,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629177225,
+    "item": {
+     "id": 9898,
+     "bonus_lists": [
+      12747
+     ]
+    },
+    "buyout": 9800,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629191970,
+    "item": {
+     "id": 7332,
+     "bonus_lists": [
+      12730
+     ]
+    },
+    "buyout": 10049,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629193573,
+    "item": {
+     "id": 15252,
+     "bonus_lists": [
+      12733
+     ]
+    },
+    "buyout": 31200,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629196412,
+    "item": {
+     "id": 9884,
+     "bonus_lists": [
+      12747
+     ]
+    },
+    "buyout": 7500,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629214231,
+    "item": {
+     "id": 9873,
+     "bonus_lists": [
+      12726
+     ]
+    },
+    "buyout": 10048,
+    "quantity": 1,
+    "time_left": "SHORT"
+   }
+  ],
+  "ej_solo": [
+   {
+    "id": 629086614,
+    "item": {
+     "id": 273096,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5249
+      }
+     ]
+    },
+    "buyout": 287100,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629087632,
+    "item": {
+     "id": 273105,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5249
+      }
+     ]
+    },
+    "buyout": 98999,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629090499,
+    "item": {
+     "id": 273105,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5249
+      }
+     ]
+    },
+    "buyout": 98999,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629278620,
+    "item": {
+     "id": 14833,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5255
+      }
+     ]
+    },
+    "buyout": 70000,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629292405,
+    "item": {
+     "id": 12830,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5841
+      }
+     ]
+    },
+    "buyout": 97498,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629349750,
+    "item": {
+     "id": 4300,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5253
+      }
+     ]
+    },
+    "buyout": 15000,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629472539,
+    "item": {
+     "id": 14774,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5255
+      }
+     ]
+    },
+    "buyout": 9400,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629548500,
+    "item": {
+     "id": 7990,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5251
+      }
+     ]
+    },
+    "buyout": 8899,
+    "quantity": 1,
+    "time_left": "MEDIUM"
+   },
+   {
+    "id": 629561924,
+    "item": {
+     "id": 273085,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5256
+      }
+     ]
+    },
+    "buyout": 280000,
+    "quantity": 1,
+    "time_left": "MEDIUM"
+   },
+   {
+    "id": 629639660,
+    "item": {
+     "id": 16255,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5248
+      }
+     ]
+    },
+    "buyout": 81300,
+    "quantity": 1,
+    "time_left": "MEDIUM"
+   },
+   {
+    "id": 629641765,
+    "item": {
+     "id": 3797,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5245
+      }
+     ]
+    },
+    "buyout": 2392,
+    "quantity": 1,
+    "time_left": "MEDIUM"
+   },
+   {
+    "id": 629642409,
+    "item": {
+     "id": 3794,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5245
+      }
+     ]
+    },
+    "buyout": 800,
+    "quantity": 1,
+    "time_left": "MEDIUM"
+   }
+  ],
+  "ej_equipo": [
+   {
+    "id": 629080572,
+    "item": {
+     "id": 18334
+    },
+    "buyout": 19549,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629084635,
+    "item": {
+     "id": 18359
+    },
+    "buyout": 54696,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629086328,
+    "item": {
+     "id": 18364
+    },
+    "buyout": 199900,
+    "quantity": 1,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629086614,
+    "item": {
+     "id": 273096,
+     "context": 1,
+     "modifiers": [
+      {
+       "type": 28,
+       "value": 5249
+      }
+     ]
+    },
+    "buyout": 287100,
+    "quantity": 1,
+    "time_left": "SHORT"
+   }
+  ],
+  "ej_mat": [
+   {
+    "id": 629092311,
+    "item": {
+     "id": 8951
+    },
+    "quantity": 280,
+    "unit_price": 985,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629095650,
+    "item": {
+     "id": 252463
+    },
+    "quantity": 11,
+    "unit_price": 9977,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629096456,
+    "item": {
+     "id": 279965
+    },
+    "quantity": 37,
+    "unit_price": 1547,
+    "time_left": "SHORT"
+   },
+   {
+    "id": 629099961,
+    "item": {
+     "id": 8151
+    },
+    "quantity": 3,
+    "unit_price": 250,
+    "time_left": "SHORT"
+   }
+  ],
+  "lm": [
+   "Thu, 24 Dec 2026 00:15:47 GMT",
+   "Thu, 24 Dec 2026 00:15:47 GMT"
+  ]
+ },
+ "api": {
+  "/data/wow/item/8839 static-forever": [
+   200,
+   "{'_links': {'self': {'href': 'https://us.api.blizzard.com/data/wow/item/8839?namespace=static-1.60.1_70399-forever-us'}}, 'id': 8839, 'name': {'en_US': 'Blindweed', 'es_MX': 'Carolina', 'pt_BR': 'Ervacega', 'de_DE': 'Blindkraut', 'en_GB': 'Blindweed', 'es_ES': 'Carolina', 'fr_FR': 'Aveuglette', 'it_IT': 'Erbacieca', 'ru_RU': 'Пастушья сумка', 'ko_KR': '실명초', 'zh_TW': '盲目草', 'zh_CN': '盲目草'}, 'quality': {'type': 'COMMON', 'name': {'en_US': 'Common', 'es_MX': 'Común', 'pt_BR': 'Comum', 'de_DE': 'Verbreitet', 'en_GB': 'Common', 'es_ES': 'Común', 'fr_FR': 'Commun', 'it_IT': 'Comune', 'ru_RU': 'Обычное', 'ko_KR': '일반', 'zh_TW': '普通', 'zh_CN': '普通'}}, 'level': 47, 'required_level': 0, 'media': {'key': {'href': 'https://us.api.blizzard.com/data/wow/media/item/8839?namespace=static-1.60.1_70399-forever-us'}, 'id': 8839}, 'item_class': {'key': {'href': 'https://us.api.blizzard.com/data/wow/item-class/7?namespace=static-1.60.1_70399-forever-us'}, 'name': {'en_US': 'Trade Goods', 'es_MX': 'Objeto comerciable', 'pt_BR': 'Mercadorias', 'de_DE': 'Handwerkswaren', 'en_GB': 'Trade Goods', 'es_ES': 'Objeto comerciable', 'fr_FR': 'Artisanat', 'it_IT': 'Beni commerciali', 'ru_RU': 'Хозяйственные товары', 'ko_KR': '직업 용품', 'zh_TW': '商品', 'zh_CN': '商品'}, 'id': 7}, 'item_subclass': {'key': {'href': 'https://us.api.blizzard.com/data/wow/item-class/7/item-subclass/9?namespace=static-1.60.1_70399-forever-us'}, 'name': {'en_US': 'Herb', 'es_MX': 'Hierbas', 'pt_BR': 'Planta', 'de_DE': 'Kräuter', 'en_GB': 'Herb', 'es_ES': 'Hierbas', 'fr_FR': 'Herbes', 'it_IT': 'Erbe', 'ru_RU': 'Трава', 'ko_KR': '약초', 'zh_TW': '草藥', 'zh_CN': '草药'}, 'id': 9}, 'inventory_type': {'type': 'NON_EQUIP', 'name': {'en_US': 'Non-equippable', 'es_MX': 'No equipable', 'pt_BR': 'Não equipável', 'de_DE': 'Nicht anlegbar', 'en_GB': 'Non-equippable', 'es_ES': 'No se puede equipar', 'fr_FR': 'Objet hors équipement', 'it_IT': 'Non equipaggiabile', 'ru_RU': 'Неэкипируемое', 'ko_KR': '착용 불가', 'zh_TW': '無法裝備', 'zh_CN': '无法装备'}}, 'purchase_price': 1500, 'sell_price': 375, 'max_count': 0, 'is_equippable': False, 'is_stackable': True, 'preview_item': {'item': {'key': {'href': 'https://us.api.blizzard.com/data/wow/item/8839?namespace=static-1.60.1_70399-forever-us'}, 'id': 8839}, 'quality': {'type': 'COMMON', 'name': {'en_US': 'Common', 'es_MX': 'Común', 'pt_BR': 'Comum', 'de_DE': 'Verbreitet', 'en_GB': 'Common', 'es_ES': 'Común', 'fr_FR': 'Commun', 'it_IT': 'Comune', 'ru_RU': 'Обычное', 'ko_KR': '일반', 'zh_TW': '普通', 'zh_CN': '普通'}}, 'name': {'en_US': 'Blindweed', 'es_MX': 'Carolina', 'pt_BR': 'Ervacega', 'de_DE': 'Blindkraut', 'en_GB': 'Blindweed', 'es_ES': 'Carolina', 'fr_FR': 'Aveuglette', 'it_IT': 'Erbacieca', 'ru_RU': 'Пастушья сумка', 'ko_KR': '실명초', 'zh_TW': '盲目草', 'zh_CN': '盲目草'}, 'media': {'key': {'href': 'https://us.api.blizzard.com/data/wow/media/item/8839?namespace=static-1.60.1_70399-forever-us'}, 'id': 8839}, 'item_class': {'key': {'href': 'https://us.api.blizzard.com/data/wow/item-class/7?namespace=st"
+  ],
+  "/data/wow/media/item/8839 static-forever": [
+   200,
+   {
+    "_links": {
+     "self": {
+      "href": "https://us.api.blizzard.com/data/wow/media/item/8839?namespace=static-1.60.1_70399-forever-us"
+     }
+    },
+    "assets": [
+     {
+      "key": "icon",
+      "value": "https://render.worldofwarcraft.com/forever-us/icons/56/134195.jpg",
+      "file_data_id": 134195
+     }
+    ],
+    "id": 8839
+   }
+  ],
+  "/data/wow/media/item/249424 static-forever": [
+   200,
+   {
+    "_links": {
+     "self": {
+      "href": "https://us.api.blizzard.com/data/wow/media/item/249424?namespace=static-1.60.1_70399-forever-us"
+     }
+    },
+    "assets": [
+     {
+      "key": "icon",
+      "value": "https://render.worldofwarcraft.com/forever-us/icons/56/134222.jpg",
+      "file_data_id": 134222
+     }
+    ],
+    "id": 249424
+   }
+  ],
+  "/data/wow/media/item/8839 static-classic1x": [
+   200,
+   {
+    "_links": {
+     "self": {
+      "href": "https://us.api.blizzard.com/data/wow/media/item/8839?namespace=static-1.15.9_68185-classic1x-us"
+     }
+    },
+    "assets": [
+     {
+      "key": "icon",
+      "value": "https://render.worldofwarcraft.com/classic1x-us/icons/56/inv_misc_herb_14.jpg",
+      "file_data_id": 134195
+     }
+    ],
+    "id": 8839
+   }
+  ],
+  "/data/wow/item/273887 static-forever": [
+   404,
+   null
+  ],
+  "/data/wow/item/15080 static-forever": [
+   200,
+   "{'_links': {'self': {'href': 'https://us.api.blizzard.com/data/wow/item/15080?namespace=static-1.60.1_70399-forever-us'}}, 'id': 15080, 'name': {'en_US': 'Heavy Scorpid Helm', 'es_MX': 'Yelmo de escórpido pesado', 'pt_BR': 'Elmo Escorpídeo Pesado', 'de_DE': 'Schwerer Skorpidhelm', 'en_GB': 'Heavy Scorpid Helm', 'es_ES': 'Yelmo de escórpido pesado', 'fr_FR': 'Casque en écailles de scorpide épaisses', 'it_IT': 'Elmo Pesante di Scorpione', 'ru_RU': 'Шлем из толстой чешуи скорпида', 'ko_KR': '두꺼운 전갈 투구', 'zh_TW': '重型蠍殼頭盔', 'zh_CN': '重型蝎壳头盔'}, 'quality': {'type': 'UNCOMMON', 'name': {'en_US': 'Uncommon', 'es_MX': 'Inusual', 'pt_BR': 'Incomum', 'de_DE': 'Selten', 'en_GB': 'Uncommon', 'es_ES': 'No común', 'fr_FR': 'Inhabituel', 'it_IT': 'Pregiato', 'ru_RU': 'Необычное', 'ko_KR': '고급', 'zh_TW': '優秀', 'zh_CN': '优秀'}}, 'level': 59, 'required_level': 54, 'media': {'key': {'href': 'https://us.api.blizzard.com/data/wow/media/item/15080?namespace=static-1.60.1_70399-forever-us'}, 'id': 15080}, 'item_class': {'key': {'href': 'https://us.api.blizzard.com/data/wow/item-class/4?namespace=static-1.60.1_70399-forever-us'}, 'name': {'en_US': 'Armor', 'es_MX': 'Armadura', 'pt_BR': 'Armadura', 'de_DE': 'Rüstung', 'en_GB': 'Armor', 'es_ES': 'Armadura', 'fr_FR': 'Armure', 'it_IT': 'Armature', 'ru_RU': 'Доспехи', 'ko_KR': '방어구', 'zh_TW': '護甲', 'zh_CN': '护甲'}, 'id': 4}, 'item_subclass': {'key': {'href': 'https://us.api.blizzard.com/data/wow/item-class/4/item-subclass/3?namespace=static-1.60.1_70399-forever-us'}, 'name': {'en_US': 'Mail', 'es_MX': 'Malla', 'pt_BR': 'Malha', 'de_DE': 'Schwere Rüstung', 'en_GB': 'Mail', 'es_ES': 'Mallas', 'fr_FR': 'Mailles', 'it_IT': 'Maglia', 'ru_RU': 'Кольчуга', 'ko_KR': '사슬', 'zh_TW': '鎖甲', 'zh_CN': '锁甲'}, 'id': 3}, 'inventory_type': {'type': 'HEAD', 'name': {'en_US': 'Head', 'es_MX': 'Cabeza', 'pt_BR': 'Cabeça', 'de_DE': 'Kopf', 'en_GB': 'Head', 'es_ES': 'Cabeza', 'fr_FR': 'Tête', 'it_IT': 'Testa', 'ru_RU': 'Голова', 'ko_KR': '머리', 'zh_TW': '頭部', 'zh_CN': '头部'}}, 'purchase_price': 91152, 'sell_price': 18230, 'max_count': 0, 'is_equippable': True, 'is_stackable': False, 'preview_item': {'item': {'key': {'href': 'https://us.api.blizzard.com/data/wow/item/15080?namespace=static-1.60.1_70399-forever-us'}, 'id': 15080}, 'quality': {'type': 'UNCOMMON', 'name': {'en_US': 'Uncommon', 'es_MX': 'Inusual', 'pt_BR': 'Incomum', 'de_DE': 'Selten', 'en_GB': 'Uncommon', 'es_ES': 'No común', 'fr_FR': 'Inhabituel', 'it_IT': 'Pregiato', 'ru_RU': 'Необычное', 'ko_KR': '고급', 'zh_TW': '優秀', 'zh_CN': '优秀'}}, 'name': {'en_US': 'Heavy Scorpid Helm', 'es_MX': 'Yelmo de escórpido pesado', 'pt_BR': 'Elmo Escorpídeo Pesado', 'de_DE': 'Schwerer Skorpidhelm', 'en_GB': 'Heavy Scorpid Helm', 'es_ES': 'Yelmo de escórpido pesado', 'fr_FR': 'Casque en écailles de scorpide épaisses', 'it_IT': 'Elmo Pesante di Scorpione', 'ru_RU': 'Шлем из толстой чешуи скорпида', 'ko_KR': '두꺼운 전갈 투구', 'zh_TW': '重型蠍殼頭盔', 'zh_CN': '重型蝎壳头盔'}, 'media': {'key': {'href': 'https://us.api.blizzard.c"
+  ],
+  "/data/wow/ruleset/index dynamic-forever": [
+   200,
+   {
+    "_links": {
+     "self": {
+      "href": "https://us.api.blizzard.com/data/wow/ruleset/?namespace=dynamic-forever-us"
+     }
+    },
+    "rulesets": [
+     {
+      "key": {
+       "href": "https://us.api.blizzard.com/data/wow/ruleset/1?namespace=dynamic-forever-us"
+      },
+      "id": 1
+     },
+     {
+      "key": {
+       "href": "https://us.api.blizzard.com/data/wow/ruleset/15?namespace=dynamic-forever-us"
+      },
+      "id": 15
+     },
+     {
+      "key": {
+       "href": "https://us.api.blizzard.com/data/wow/ruleset/3?namespace=dynamic-forever-us"
+      },
+      "id": 3
+     },
+     {
+      "key": {
+       "href": "https://us.api.blizzard.com/data/wow/ruleset/2?namespace=dynamic-forever-us"
+      },
+      "id": 2
+     }
+    ]
+   }
+  ],
+  "/data/wow/ruleset/1 dynamic-forever": [
+   200,
+   {
+    "_links": {
+     "self": {
+      "href": "https://us.api.blizzard.com/data/wow/ruleset/1?namespace=dynamic-forever-us"
+     }
+    },
+    "id": 1,
+    "name": {
+     "en_US": "PvP",
+     "es_MX": "JcJ",
+     "pt_BR": "JxJ",
+     "de_DE": "PvP",
+     "en_GB": "PvP",
+     "es_ES": "JcJ",
+     "fr_FR": "JcJ",
+     "ru_RU": "PvP",
+     "ko_KR": "PvP",
+     "zh_TW": "PvP",
+     "zh_CN": "PvP"
+    },
+    "auctions": {
+     "href": "https://us.api.blizzard.com/data/wow/ruleset/1/auctions/?namespace=dynamic-forever-us"
+    },
+    "status": {
+     "type": "UP",
+     "name": {
+      "en_US": "Up",
+      "es_MX": "Disponible",
+      "pt_BR": "Para Cima",
+      "de_DE": "Verfügbar",
+      "en_GB": "Up",
+      "es_ES": "Activo",
+      "fr_FR": "En ligne",
+      "it_IT": "Attivo",
+      "ru_RU": "Работает",
+      "ko_KR": "정상",
+      "zh_TW": "正常",
+      "zh_CN": "正常"
+     }
+    }
+   }
+  ],
+  "/data/wow/ruleset/1/auctions/index dynamic-forever": [
+   200,
+   "{'_links': {'self': {'href': 'https://us.api.blizzard.com/data/wow/ruleset/1/auctions/?namespace=dynamic-forever-us'}}, 'auctions': [{'key': {'href': 'https://us.api.blizzard.com/data/wow/ruleset/1/auctions/110?namespace=dynamic-forever-us'}, 'name': {'en_US': 'Alliance Auction House', 'es_MX': 'Casa de subastas: Alianza', 'pt_BR': 'Casa de Leilões da Aliança', 'de_DE': 'Auktionshaus der Allianz', 'en_GB': 'Alliance Auction House', 'es_ES': 'Casa de subastas de la Alianza', 'fr_FR': 'Hôtel des ventes de l’Alliance', 'it_IT': \"Casa d'Aste dell'Alleanza\", 'ru_RU': 'Аукционный дом Альянса', 'ko_KR': '얼라이언스 경매장', 'zh_TW': '聯盟拍賣場', 'zh_CN': '联盟拍卖行'}, 'id': 110}, {'key': {'href': 'https://us.api.blizzard.com/data/wow/ruleset/1/auctions/111?namespace=dynamic-forever-us'}, 'name': {'en_US': 'Alliance Auction House', 'es_MX': 'Casa de subastas: Alianza', 'pt_BR': 'Casa de Leilões da Aliança', 'de_DE': 'Auktionshaus der Allianz', 'en_GB': 'Alliance Auction House', 'es_ES': 'Casa de subastas de la Alianza', 'fr_FR': 'Hôtel des ventes de l’Alliance', 'it_IT': \"Casa d'Aste dell'Alleanza\", 'ru_RU': 'Аукционный дом Альянса', 'ko_KR': '얼라이언스 경매장', 'zh_TW': '聯盟拍賣場', 'zh_CN': '联盟拍卖行'}, 'id': 111}, {'key': {'href': 'https://us.api.blizzard.com/data/wow/ruleset/1/auctions/112?namespace=dynamic-forever-us'}, 'name': {'en_US': 'Alliance Auction House', 'es_MX': 'Casa de subastas: Alianza', 'pt_BR': 'Casa de Leilões da Aliança', 'de_DE': 'Auktionshaus der Allianz', 'en_GB': 'Alliance Auction House', 'es_ES': 'Casa de subastas de la Alianza', 'fr_FR': 'Hôtel des ventes de l’Alliance', 'it_IT': \"Casa d'Aste dell'Alleanza\", 'ru_RU': 'Аукционный дом Альянса', 'ko_KR': '얼라이언스 경매장', 'zh_TW': '聯盟拍賣場', 'zh_CN': '联盟拍卖行'}, 'id': 112}, {'key': {'href': 'https://us.api.blizzard.com/data/wow/ruleset/1/auctions/113?namespace=dynamic-forever-us'}, 'name': {'en_US': 'Horde Auction House', 'es_MX': 'Casa de subastas: Horda', 'pt_BR': 'Casa de Leilões da Horda', 'de_DE': 'Auktionshaus der Horde', 'en_GB': 'Horde Auction House', 'es_ES': 'Casa de subastas de la Horda', 'fr_FR': 'Hôtel des ventes de la Horde', 'it_IT': \"Casa d'Aste dell'Orda\", 'ru_RU': 'Аукционный дом Орды', 'ko_KR': '호드 경매장', 'zh_TW': '部落拍賣場', 'zh_CN': '部落拍卖行'}, 'id': 113}, {'key': {'href': 'https://us.api.blizzard.com/data/wow/ruleset/1/auctions/114?namespace=dynamic-forever-us'}, 'name': {'en_US': 'Horde Auction House', 'es_MX': 'Casa de subastas: Horda', 'pt_BR': 'Casa de Leilões da Horda', 'de_DE': 'Auktionshaus der Horde', 'en_GB': 'Horde Auction House', 'es_ES': 'Casa de subastas de la Horda', 'fr_FR': 'Hôtel des ventes de la Horde', 'it_IT': \"Casa d'Aste dell'Orda\", 'ru_RU': 'Аукционный дом Орды', 'ko_KR': '호드 경매장', 'zh_TW': '部落拍賣場', 'zh_CN': '部落拍卖行'}, 'id': 114}, {'key': {'href': 'https://us.api.blizzard.com/data/wow/ruleset/1/auctions/115?namespace=dynamic-forever-us'}, 'name': {'en_US': 'Horde Auction House', 'es_MX': 'Casa de subastas: Horda', 'pt_BR': 'Casa de Leilões da Horda', 'de_DE': 'Auktionshaus der Hor"
+  ],
+  "/data/wow/profession/index static-forever": [
+   200,
+   "{'_links': {'self': {'href': 'https://us.api.blizzard.com/data/wow/profession/?namespace=static-1.60.1_70399-forever-us'}}, 'professions': [{'key': {'href': 'https://us.api.blizzard.com/data/wow/profession/197?namespace=static-1.60.1_70399-forever-us'}, 'name': {'en_US': 'Tailoring', 'es_MX': 'Sastrería', 'pt_BR': 'Alfaiataria', 'de_DE': 'Schneiderei', 'en_GB': 'Tailoring', 'es_ES': 'Costura', 'fr_FR': 'Couture', 'it_IT': 'Sartoria', 'ru_RU': 'Портняжное дело', 'ko_KR': '재봉술', 'zh_TW': '裁縫', 'zh_CN': '裁缝'}, 'id': 197}, {'key': {'href': 'https://us.api.blizzard.com/data/wow/profession/185?namespace=static-1.60.1_70399-forever-us'}, 'name': {'en_US': 'Cooking', 'es_MX': 'Cocina', 'pt_BR': 'Culinária', 'de_DE': 'Kochkunst', 'en_GB': 'Cooking', 'es_ES': 'Cocina', 'fr_FR': 'Cuisine', 'it_IT': 'Cucina', 'ru_RU': 'Кулинария', 'ko_KR': '요리', 'zh_TW': '烹飪', 'zh_CN': '烹饪'}, 'id': 185}, {'key': {'href': 'https://us.api.blizzard.com/data/wow/profession/165?namespace=static-1.60.1_70399-forever-us'}, 'name': {'en_US': 'Leatherworking', 'es_MX': 'Peletería', 'pt_BR': 'Couraria', 'de_DE': 'Lederverarbeitung', 'en_GB': 'Leatherworking', 'es_ES': 'Peletería', 'fr_FR': 'Travail du cuir', 'it_IT': 'Conciatura', 'ru_RU': 'Кожевничество', 'ko_KR': '가죽세공', 'zh_TW': '製皮', 'zh_CN': '制皮'}, 'id': 165}, {'key': {'href': 'https://us.api.blizzard.com/data/wow/profession/393?namespace=static-1.60.1_70399-forever-us'}, 'name': {'en_US': 'Skinning', 'es_MX': 'Desuello', 'pt_BR': 'Esfolamento', 'de_DE': 'Kürschnerei', 'en_GB': 'Skinning', 'es_ES': 'Desollar', 'fr_FR': 'Dépeçage', 'it_IT': 'Scuoiatura', 'ru_RU': 'Снятие шкур', 'ko_KR': '무두질', 'zh_TW': '剝皮', 'zh_CN': '剥皮'}, 'id': 393}, {'key': {'href': 'https://us.api.blizzard.com/data/wow/profession/333?namespace=static-1.60.1_70399-forever-us'}, 'name': {'en_US': 'Enchanting', 'es_MX': 'Encantamiento', 'pt_BR': 'Encantamento', 'de_DE': 'Verzauberkunst', 'en_GB': 'Enchanting', 'es_ES': 'Encantamiento', 'fr_FR': 'Enchantement', 'it_IT': 'Incantamento', 'ru_RU': 'Наложение чар', 'ko_KR': '마법부여', 'zh_TW': '附魔', 'zh_CN': '附魔'}, 'id': 333}, {'key': {'href': 'https://us.api.blizzard.com/data/wow/profession/186?namespace=static-1.60.1_70399-forever-us'}, 'name': {'en_US': 'Mining', 'es_MX': 'Minería', 'pt_BR': 'Mineração', 'de_DE': 'Bergbau', 'en_GB': 'Mining', 'es_ES': 'Minería', 'fr_FR': 'Minage', 'it_IT': 'Estrazione', 'ru_RU': 'Горное дело', 'ko_KR': '채광', 'zh_TW': '採礦', 'zh_CN': '采矿'}, 'id': 186}, {'key': {'href': 'https://us.api.blizzard.com/data/wow/profession/164?namespace=static-1.60.1_70399-forever-us'}, 'name': {'en_US': 'Blacksmithing', 'es_MX': 'Herrería', 'pt_BR': 'Ferraria', 'de_DE': 'Schmiedekunst', 'en_GB': 'Blacksmithing', 'es_ES': 'Herrería', 'fr_FR': 'Forge', 'it_IT': 'Forgiatura', 'ru_RU': 'Кузнечное дело', 'ko_KR': '대장기술', 'zh_TW': '鍛造', 'zh_CN': '锻造'}, 'id': 164}, {'key': {'href': 'https://us.api.blizzard.com/data/wow/profession/202?namespace=static-1.60.1_70399-forever-us'}, 'name': {'en_US': 'Engineering', 'es_M"
+  ],
+  "/data/wow/token/index dynamic-forever": [
+   404,
+   null
+  ],
+  "/data/wow/zone/index static-forever": [
+   404,
+   null
+  ]
+ }
+}
