@@ -28,7 +28,7 @@ export function opciones(min = S.min, ganas = S.ganas) {
   }
   if (/todo|comerciar/.test(ganas)) {
     const listo = G.precios.cubierto >= 43200, par = { oro: S.oro, share: S.share / 100, tengo }
-    if (listo) { const r = C.rutas(G, { ...par, roi: Math.max(.3, S.rmin / 100) }), l = r.l.filter(x => x.entra).slice(0, 6); if (l.length) { const g = l.reduce((s, x) => s + x.gana, 0); if (g > 2e3) o.push({ id: 'ruta', tipo: 'ruta', l, aus: r.aus, total: g, gasto: l.reduce((s, x) => s + x.c, 0), conf: p.bb ? .8 : .45, min: 30 }) } }
+    if (listo) { const r = C.rutas(G, { ...par, roi: Math.max(.3, S.rmin / 100) }), l = r.l.filter(x => x.entra).slice(0, 6); if (l.length) { const g = l.reduce((s, x) => s + x.gana, 0); if (g > 2e3) o.push({ id: 'ruta', tipo: 'ruta', l, aus: r.aus, total: g, gasto: l.reduce((s, x) => s + x.c, 0), conf: S.pjs.some(x => x.bb) ? .8 : .45, min: 30 }) } }
     const v = C.alVendedor(G, { oro: S.oro }).slice(0, 6); if (v.length) o.push({ id: 'npc', tipo: 'npc', l: v, total: v.reduce((s, x) => s + x.gana, 0), gasto: v.reduce((s, x) => s + x.c, 0), conf: .85, min: 10 })
     const i = C.inversiones(G, { ...par, roi: Math.max(.2, S.roi / 100) }).filter(x => !x.grave && !x.w.includes('cayo') && x.roi < .6).slice(0, 5); if (i.length) { let gasto = 0; const l = i.filter(x => gasto + x.c <= S.oro && (gasto += x.c)); if (l.length) o.push({ id: 'ganga', tipo: 'ganga', l, total: l.reduce((s, x) => s + x.gana, 0), gasto, conf: .4, min: 15 }) }
     const lim = C.vendedorLimitado(G).filter(x => x.p <= S.oro * .5 && x.npc[2] && C.accesible(G, p, x.npc[2]) && Math.max(x.x.spd || 0, x.x.nspd || 0) >= 1).slice(0, 4); if (lim.length) o.push({ id: 'receta', tipo: 'receta', l: lim, total: lim[0].gana, gasto: lim[0].p, conf: .15, min: 30 })
