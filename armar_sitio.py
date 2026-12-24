@@ -161,16 +161,25 @@ def main(d, out, juego=os.path.join(AQUI, "juego", "datos")):
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w", encoding="utf-8") as fh:
             json.dump(x, fh, ensure_ascii=False, separators=(",", ":"))
-    guardar("precios.json", {"ts": ult, "tsn": nst["ts"] or (ntss[-1] if ntss else 0), "lecturas": len(tss),
+    guardar("objetos.json", objetos)
+    guardar("precios.json", {"jv": huella(os.path.join(juego, "*.json")), "ov": huella(os.path.join(out, "datos", "objetos.json")), "ts": ult, "tsn": nst["ts"] or (ntss[-1] if ntss else 0), "lecturas": len(tss),
             "dias": len({(t - UTC3) // 86400 for t in tss}) + len(dts), "min_dias": S.MIN_DAYS, "min_lecturas": S.MIN_SNAPS, "corte": S.DEFAULTS["corte"],
             "cubierto": cov, "ncubierto": ncov, "partes": PARTES, "th": tss, "td": dts, "tn": ntss, "eventos": EVENTOS, "f": filas})
     guardar("ofertas.json", {"ofertas": ofertas, "rutas": rutas, "inversas": inversas})
-    guardar("objetos.json", objetos)
     for i, p in enumerate(partes):
         guardar("p/%d.json" % i, p)
     copiar_juego(juego, out, guardar)
     version = copiar_web(out)
     print("%d objetos, %d lecturas, %d dias resumidos, %d de la neutral, version %s" % (len(filas), len(tss), len(dts), len(ntss), version))
+
+
+def huella(*patrones):
+    h = hashlib.sha1()
+    for p in sorted(x for pat in patrones for x in glob.glob(pat, recursive=True)):
+        if os.path.isfile(p) and not p.endswith("meta.json"):
+            with open(p, "rb") as f:
+                h.update(f.read())
+    return h.hexdigest()[:10]
 
 
 def copiar_juego(juego, out, guardar):
@@ -183,7 +192,7 @@ def copiar_juego(juego, out, guardar):
     for n in ("recetas", "vendedores", "desencantar", "noticias", "eventos", "fijos"):
         shutil.copy(os.path.join(juego, n + ".json"), os.path.join(out, "datos"))
     zonas, nodos, mobs, fuentes = leer("zonas"), leer("nodos"), leer("mobs"), leer("fuentes")
-    mapas = {ui: {"b": z.pop("b"), "v": z.pop("v"), "n": nodos["p"].get(ui, []), "m": []} for ui, z in zonas.items()}
+    mapas = {ui: {"b": z.pop("b"), "v": z["v"], "n": nodos["p"].get(ui, []), "m": []} for ui, z in zonas.items()}
     for i, m in enumerate(mobs):
         ui = str(m[4])
         if ui in mapas:
@@ -205,16 +214,13 @@ def copiar_juego(juego, out, guardar):
 def copiar_web(out):
     """El codigo va en una carpeta con la huella de su contenido: asi el navegador nunca mezcla versiones."""
     web = os.path.join(AQUI, "web")
-    h = hashlib.sha1()
-    for p in sorted(glob.glob(os.path.join(web, "app", "**"), recursive=True)):
-        if os.path.isfile(p):
-            with open(p, "rb") as f:
-                h.update(f.read())
-    v = h.hexdigest()[:10]
+    lua = os.path.join(AQUI, "juego", "lua.js")                # el mismo lector de archivos que usa el generador
+    v = huella(os.path.join(web, "app", "**"), lua)
     for n in os.listdir(web):
         o = os.path.join(web, n)
         if n == "app":
             shutil.copytree(o, os.path.join(out, "v", v))
+            shutil.copy(lua, os.path.join(out, "v", v))
         elif os.path.isdir(o):
             shutil.copytree(o, os.path.join(out, n))
         else:

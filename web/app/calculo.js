@@ -78,18 +78,21 @@ export function granjaMobs(G, pj, i, horas = 1) {
 
 // ---------- juntar: hierbas, vetas y pesca
 const rapido = pj => pj.nivel >= 60 ? 1.1 : pj.nivel >= 40 ? 1 : pj.clase === 'druida' && pj.nivel >= 30 ? .85 : pj.clase === 'chaman' && pj.nivel >= 20 || pj.clase === 'cazador' && pj.nivel >= 20 ? .78 : .68
+// Estas vetas aparecen de vez en cuando en el lugar de otra: los puntos del mapa cuentan mucho menos.
+const PESO = { 'Silver Vein': .1, 'Gold Vein': .1, 'Truesilver Deposit': .13, 'Black Lotus': 0 }
+// Zonas donde un Horda la pasa mal: 2 = territorio de la Alianza, 1 = muy transitada por ellos
+export const ALIANZA = { 1426: 2, 1429: 2, 1432: 2, 1433: 2, 1436: 2, 1438: 2, 1439: 2, 1431: 1, 1437: 1 }
 const PROF = { h: 'herboristeria', m: 'mineria', f: 'pesca' }
 export function granjaNodos(G, pj, ui, k, horas = 1) {
   const z = G.zonas[ui], sk = pj.prof?.[PROF[k]] || 0; if (!z || !sk) return null
   if (z.lo && pj.nivel < z.lo - (k === 'f' ? 3 : 4)) return null
-  const l = (G.nodos.z[ui] || []).map(([t, n]) => [G.nodos.tipos[t], n, t]).filter(([t]) => t.k === k && (k === 'f' ? tope(1, 300, z.lo * 5.5) : t.s) <= sk); if (!l.length) return null
+  const l = (G.nodos.z[ui] || []).map(([t, n]) => [G.nodos.tipos[t], n * (PESO[G.nodos.tipos[t].n] ?? 1), t]).filter(([t, n]) => n && t.k === k && (k === 'f' ? tope(1, 300, z.lo * 5.5) : t.s) <= sk); if (!l.length) return null
   const cant = l.reduce((s, n) => s + n[1], 0); if (cant < 8) return null
   const porHora = k === 'f' ? 55 : tope(8, 60, NODOS.base * (cant / z.km / NODOS.dens) ** NODOS.exp) * rapido(pj) * (pj.ritmoNodos || 1)
   const nodos = porHora * horas, u = new Map()
   for (const [t, n] of l) for (const [id, p, clase] of t.i) {
     const raro = /Black Lotus|Demonsage|Marefoil|Grave Moss|Wildvine|Bloodvine/.test(G.I.get(id)?.en || '')
     const c = nodos * n / cant * (clase === 0 ? (k === 'f' ? p : raro ? 1.5 : MULTI[k]) : p)
-    if (id === 13468 && clase === 0) continue                          // el Loto negro nace en 1 lugar cada hora: no es una ruta
     u.set(id, (u.get(id) || 0) + c)
   }
   const it = []; let tot = 0
@@ -98,6 +101,8 @@ export function granjaNodos(G, pj, ui, k, horas = 1) {
   return { tipo: k === 'h' ? 'hierbas' : k === 'm' ? 'vetas' : 'pesca', z: +ui, gph: tot / horas, total: tot, nodos: porHora, cant, it, tipos: l.sort((a, b) => b[1] - a[1]).map(x => x[2]), raro: 0 }
 }
 
+// ¿Puede andar por esa zona sin que lo maten de un golpe? Las capitales no tienen nivel.
+export const accesible = (G, pj, ui) => { const z = G.zonas[ui]; return !!z && ALIANZA[ui] !== 2 && (!z.lo || pj.nivel >= z.lo - 4) }
 // Todas las granjas posibles para un personaje, de la que más deja a la que menos.
 export function granjas(G, pj, horas = 1) {
   const clave = JSON.stringify([pj.clase, pj.nivel, pj.prof, pj.ritmo, pj.ritmoNodos, horas]); if (G.memo.has(clave)) return G.memo.get(clave)
@@ -239,9 +244,11 @@ export function mejorProfesion(G, pj) {
 
 // ---------- cuándo y cómo publicar
 export function comoVender(G, x, n = 1) {
-  const p = venta1(x), a = isFinite(p) && x.min ? p * (1 - G.corte) : 0, v = x.v || 0, bb = x.nmin && x.nqty >= 2 ? min(x.nmin - 1, x.nmkt) * (1 - G.corteN) : 0
+  // Un cobre menos que el más barato, salvo que el más barato esté regalado: ese se vende solo en un rato.
+  const regalado = x.min && x.mkt && x.min < x.mkt * .7, p = x.min ? (regalado ? x.mkt : x.min) - 1 : 0, a = p * (1 - G.corte), v = x.v || 0, bb = x.nmin && x.nqty >= 2 ? min(x.nmin - 1, x.nmkt) * (1 - G.corteN) : 0
   if (!x.min && !x.ref) return { donde: v ? 'vendedor' : 'nada', cada: v, publicar: 0 }
+  if (!x.min) return (x.ref * (1 - G.corte) <= v * 1.03) ? { donde: 'vendedor', cada: v, publicar: 0 } : { donde: 'horda', cada: x.ref * (1 - G.corte), publicar: x.ref, solo: true, horas: 24, dias: x.spd ? n / x.spd : null }
   if (a <= v * 1.03) return { donde: 'vendedor', cada: v, publicar: 0 }
   const h = x.spd >= n * 4 ? 8 : 24, esperar = x.vs != null && x.vs < -.15 && !(x.c7 < -.15)
-  return { donde: bb > a * 1.35 && x.nspd >= 1 ? 'bb' : 'horda', cada: a, publicar: Math.floor(p), bb, horas: h, deposito: deposito(x, n, h), esperar, dias: x.spd ? n / x.spd : null }
+  return { donde: bb > a * 1.35 && x.nspd >= 1 ? 'bb' : 'horda', cada: a, publicar: Math.floor(p), bb, horas: h, regalado, esperar, dias: x.spd ? n / x.spd : null }
 }

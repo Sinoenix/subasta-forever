@@ -45,10 +45,26 @@ jobs:
         with:
           path: estado
           key: estado-${{ github.run_id }}
+      # Mobs, recetas, mapas y novedades: se rehacen una vez por dia. Si algo falla, quedan los que vienen en el repo.
+      - id: hoy
+        run: echo "dia=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: juego
+        continue-on-error: true
+        with:
+          path: juego/datos
+          key: juego-${{ steps.hoy.outputs.dia }}-${{ hashFiles('juego/*.js', 'juego/*.json') }}
+      - name: Actualizar los datos del juego
+        if: steps.juego.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: |
+          git clone -q --depth 1 https://github.com/foreverfraddons/forever-db "$RUNNER_TEMP/fdb"
+          node juego/generar.js "$RUNNER_TEMP/fdb" datos "$RUNNER_TEMP/juego"
+          cp juego/fijos.json "$RUNNER_TEMP/juego/" && cp "$RUNNER_TEMP"/juego/*.json juego/datos/
       - name: Armar la pagina
         if: steps.leer.outputs.nuevo == 'si' || github.event_name == 'workflow_dispatch'
         id: armar
-        run: python3 armar_sitio.py datos _site
+        run: python3 armar_sitio.py datos _site && node juego/resumen.mjs _site
       - if: steps.armar.outcome == 'success'
         uses: actions/upload-pages-artifact@v4
         with:

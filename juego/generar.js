@@ -119,7 +119,7 @@ for (const [id, n0] of Object.entries(T.npc)) {
   const oro = lista(T.gold[id]); if (num(oro[3]) > cuerpos) cuerpos = num(oro[3])
   const it = Object.entries(D).filter(([i, p]) => T.item[i] && p >= .004 && (HOY[i] || VENDE(i))).map(([i, p]) => { const dn = lista(S[i] || []); return [+i, +p.toFixed(4), num(dn[1]) || -1, p * Math.max(HOY[i] || 0, VENDE(i))] })
     .sort((a, b) => b[3] - a[3]).slice(0, 14).map(x => x.slice(0, 3))
-  const pl = Object.entries(piel[id] || {}).filter(([i, p]) => HOY[i] && p >= .01).map(([i, p]) => [+i, +Math.min(p, 3).toFixed(3)]).sort((a, b) => b[1] * HOY[b[0]] - a[1] * HOY[a[0]]).slice(0, 5)
+  const pl = Object.entries(piel[id] || {}).filter(([i, p]) => HOY[i] && p >= .01 && /(Leather|Hide|Hides|Scale|Scales|Skin|Fur|Pelt|Shell|Carapace|Chitin)\b/i.test(nom(i) || '')).map(([i, p]) => [+i, +Math.min(p, 3).toFixed(3)]).sort((a, b) => b[1] * HOY[b[0]] - a[1] * HOY[a[0]]).slice(0, 5)
   if (!it.length && !pl.length) continue
   // campamento: el punto con mas compañeros a mano
   const P = z[1], c = CAJA[z[0]], ex = (c.y1 - c.y0) / 1000, ey = (c.x1 - c.x0) / 1000; let mejor = [0, P[0]]
@@ -151,7 +151,8 @@ const recetas = []
 for (const [s, r] of Object.entries(T.recipe)) {
   if (!PROF[r.s] || !r.m || !r.re || !nom(r.m)) continue
   const horda = lista(r.t).some(n => /H/.test(T.nfac[n] || 'AH'))
-  recetas.push([+s, PROF[r.s], num(r.l), num(r.y), num(r.g), num(r.r), +r.m, CANT[s] || 1, Object.entries(r.re).map(([i, n]) => [+i, n]), lista(r.i), horda ? 1 : 0])
+  // sin nivel conocido (figura 1 pero recien amarillea alto): se toma el amarillo, para no recomendarla antes de tiempo
+  recetas.push([+s, PROF[r.s], num(r.l) <= 1 && num(r.y) > 70 ? num(r.y) : num(r.l), num(r.y), num(r.g), num(r.r), +r.m, CANT[s] || 1, Object.entries(r.re).map(([i, n]) => [+i, n]), lista(r.i), horda ? 1 : 0])
 }
 
 // ---------- vendedores: reactivos sin limite, y objetos con poca cantidad que valen mas en la subasta
