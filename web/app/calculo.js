@@ -59,7 +59,7 @@ export function ritmoMobs(pj, m) {
   return min(k * (hay < 8 ? .7 : hay < 14 ? .88 : 1), hay * 3600 / resp * .8)
 }
 // Equipo, recetas, bolsas, cajas y rarezas: caen de vez en cuando, no se puede contar con eso.
-const esAzar = x => x.cl === 2 || x.cl === 4 || x.cl === 9 || x.cl === 1 || x.cl === 15 || x.q >= 3 || /^(Waylaid|Scroll: |Libram)/.test(x.en)
+const esAzar = x => x.q > 0 && (x.cl === 2 || x.cl === 4 || x.cl === 9 || x.cl === 1 || x.cl === 15 || x.q >= 3 || /^(Waylaid|Scroll: |Libram)/.test(x.en))
 export function granjaMobs(G, pj, i, horas = 1) {
   const m = G.mobs[i], k = ritmoMobs(pj, m); if (!k) return null
   const n = k * horas, it = []; let fijo = (m[8] || 0) * n, moneda = fijo, suerte = 0

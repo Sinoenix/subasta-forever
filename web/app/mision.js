@@ -74,7 +74,7 @@ function pergamino(m, i, n) {
     if (M[0] && M[0] >= 600) notas.push(L(`Tardan ${Math.round(M[0] / 60)} minutos en volver a aparecer.`, `They take ${Math.round(M[0] / 60)} minutes to respawn.`))
     if (g.piel) p.push(L('Desollá todo lo que mates.', 'Skin everything you kill.')); else if (g.pideDesuello && pj().prof?.desuello) notas.push(L(`Con Desuello en ${g.pideDesuello} también sacarías cuero acá.`, `With Skinning at ${g.pideDesuello} you would also get leather here.`))
     if (M[3]) notas.push(L('Son élite: pegan fuerte. Andá con vida llena.', 'They are elite: they hit hard. Go in at full health.'))
-    const b = bueno(g); if (b.muestra > 0 && b.muestra < 20) notas.push(L('Todavía hay pocas muertes registradas de estos: si no cae nada en 15 minutos, pasá a otra misión.', 'Few recorded kills so far: if nothing drops in 15 minutes, take another quest.'))
+    const b = bueno(g); if (b.muestra > 0 && b.muestra < 20) notas.push(L('Todavía hay pocas muertes registradas de estos: si no cae nada en 15 minutos, pasá a otra misión.', 'Few recorded kills so far: if nothing drops in 15 minutes, take another quest.')); else if (b.muestra < 0) notas.push(L(`Cada cuánto cae ${N(b.x)} sale del juego original, en Forever nadie lo midió todavía. Si en 20 minutos no viste ninguno, cambiá de misión.`, `How often ${N(b.x)} drops comes from the original game, nobody has measured it in Forever yet. If you see none in 20 minutes, switch quests.`))
   } else if (g) {
     const T = g.tipos.slice(0, 4).map(x => G.nodos.tipos[x]), z = G.zonas[g.z]; lugar = z.lo ? L(`Zona de nivel ${z.lo} a ${z.hi}`, `Level ${z.lo} to ${z.hi} zone`) : L('Zona de nivel alto', 'High level zone')
     p.push(`${L('Andá a', 'Go to')} <b>${esc(zona(g.z))}</b>. ${vuelo(g.z)}`)
@@ -113,13 +113,13 @@ const GANAS = () => [['todo', L('Lo que más deje', 'Whatever pays most'), 'n_or
 export let actual = null
 V.mision = () => {
   const p = pj(), o = opciones(), i = (S.vista.mi || 0) % Math.max(1, o.length), m = actual = o[i], prof1 = Object.keys(p.prof || {})
-  const c = S.curso, consejos = [...CONSEJOS(), ...(CLASE_TIP[p.clase]?.() || [])], d = Math.floor(Date.now() / 864e5) % consejos.length
+  const c = S.curso, consejos = [...CONSEJOS(), ...(CLASE_TIP[p.clase]?.() || [])], d = Math.floor(Date.now() / 216e5) % consejos.length, hs = new Date().getHours(), tarde = hs >= 1 && hs < 5
   let h = c ? enCurso(c) : ''
   h += `<section class="placa"><h2>${L('¿Cuánto tiempo tenés?', 'How much time do you have?')}</h2><div style="height:9px"></div>${chips('min', [[30, '30 min'], [60, L('1 hora', '1 hour')], [120, L('2 horas', '2 hours')], [240, L('Tengo la noche libre', 'I have the whole night')]], S.min)}
    <h3>${L('¿Qué tenés ganas de hacer?', 'What do you feel like doing?')}</h3>${chips('ganas', GANAS().filter(x => (x[0] !== 'juntar' || prof1.some(y => C.JUNTAR.includes(y) && y !== 'desuello')) && (x[0] !== 'fabricar' || prof1.some(y => C.FABRICAR.includes(y)))), S.ganas)}</section>`
   h += m ? pergamino(m, i, o.length) : vacio(L('No encontré nada para ese pedido. Probá con otras ganas, o revisá el nivel y las profesiones de tu personaje.', 'Nothing found for that. Try something else, or check your character’s level and professions.'), boton('pj', L('Revisar mi personaje', 'Check my character')))
   if (avanzado() && o.length > 1) h += panel(L('Tablón de misiones', 'Quest board'), `<div class="lista">${o.slice(0, 12).map((x, k) => `<button class="fila" data-a="elegir:${k}" ${k === i ? 'aria-current="true"' : ''}>${med(wIcono[x.tipo], 44)}<span class="fn"><strong>${esc(titulo(x))}</strong><small>${x.g ? (x.tipo === 'matar' ? zona(x.g.z) : x.g.it.slice(0, 3).map(i => esc(N(i.x))).join(', ')) : L('poniendo ', 'putting in ') + plata(x.gasto)}${x.conf < .65 ? L(', menos seguro', ', less certain') : ''}</small></span><span class="fc gana"><small>${x.g ? L('por hora', 'per hour') : L('ganancia', 'profit')}</small>${mon(x.g ? gph(x) : x.total)}</span></button>`).join('')}</div>`)
-  h += meta() + `<p class="nota">${consejos[d]}</p>`
+  h += meta() + `<p class="nota">${tarde ? L(`Son las ${hs}. El oro va a seguir ahí mañana, y los chicos se levantan temprano.`, `It is ${hs} am. The gold will still be there tomorrow, and the kids wake up early.`) : consejos[d]}</p>`
   return h
 }
 export function meta() {
@@ -127,22 +127,24 @@ export function meta() {
   let i = R.findLastIndex(r => t >= r[0]); if (i < 0) i = 0; const sig = R[i + 1], a = S.meta?.oro, hay = a ? Math.min(1, t / a) : sig ? (t - R[i][0]) / (sig[0] - R[i][0]) : 1
   return `<section class="placa"><header><h2>${R[i][1]}</h2><button class="lnk" data-a="meta">${a ? L('Cambiar meta', 'Change goal') : L('Poner una meta', 'Set a goal')}</button></header><div class="xp" role="progressbar" aria-valuenow="${Math.round(hay * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(Math.max(.015, hay) * 100).toFixed(1)}%"></i></div><p class="gris" style="margin-top:8px">${L('Llevás', 'So far')} ${mon(Math.max(0, t))} ${L('con las misiones y reventas que anotaste.', 'from the quests and flips you recorded.')} ${a ? (t >= a ? L('¡Llegaste a tu meta', 'You reached your goal') + (S.meta.n ? ': ' + esc(S.meta.n) : '') + '!' : `${L('Te faltan', 'To go:')} ${mon(a - t)}${S.meta.n ? L(' para ', ' for ') + esc(S.meta.n) : ''}.`) : sig ? `${L('Próximo rango:', 'Next rank:')} ${sig[1]}, ${plata(sig[0])}.` : ''}</p></section>`
 }
-const enCurso = c => { const s = Math.floor(Date.now() / 1e3 - c.t); return `<section class="marco"><div class="fil" style="justify-content:space-between"><div><h2>${esc(c.n)}</h2><small>${L('en curso, estimado', 'running, estimated')} ${mon(c.est)}</small></div><span class="reloj" id="reloj" data-t="${c.t}">${reloj(s)}</span></div><div class="fil" style="margin-top:14px">${boton('terminar', L('Misión cumplida', 'Quest complete'), 'pri')}<button class="lnk" data-a="abandonar">${L('Abandonar', 'Abandon')}</button></div></section>` }
+const paso = c => Math.max(0, Math.floor((c.p || Date.now() / 1e3) - c.t - (c.x || 0)))
+const enCurso = c => { const s = paso(c); return `<section class="marco"><div class="fil" style="justify-content:space-between"><div><h2>${esc(c.n)}</h2><small>${c.p ? L('En pausa. La familia primero.', 'Paused. Family first.') : `${L('en curso, estimado', 'running, estimated')} ${mon(c.est)}`}</small></div><span class="reloj"${c.p ? ' style="opacity:.55"' : ' id="reloj"'}>${reloj(s)}</span></div><div class="fil" style="margin-top:14px">${boton('terminar', L('Misión cumplida', 'Quest complete'), 'pri')}${boton('pausa', c.p ? L('Seguir', 'Resume') : L('Pausa', 'Pause'))}<button class="lnk" data-a="abandonar">${L('Abandonar', 'Abandon')}</button></div></section>` }
 const reloj = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s % 60).padStart(2, '0') }
-setInterval(() => { const e = $('#reloj'); if (e) e.textContent = reloj(Math.floor(Date.now() / 1e3 - e.dataset.t)) }, 1000)
+setInterval(() => { const e = $('#reloj'); if (e && S.curso) e.textContent = reloj(paso(S.curso)) }, 1000)
+A.pausa = () => { const c = S.curso, n = Math.floor(Date.now() / 1e3); if (c.p) { c.x = (c.x || 0) + n - c.p; c.p = 0 } else c.p = n }
 
 A.min = k => { S.min = +k; S.vista.mi = 0 }; A.ganas = k => { S.ganas = k; S.vista.mi = 0 }
 A.otra = () => { S.vista.mi = (S.vista.mi || 0) + 1; return 'arriba' }; A.elegir = k => { S.vista.mi = +k; return 'arriba' }
 A.empezar = id => { const m = opciones().find(x => x.id === id); if (!m) return; S.curso = { id, tipo: m.tipo, n: titulo(m), t: Math.floor(Date.now() / 1e3), est: Math.round(m.total / m.aj), min: m.min, z: m.g?.z || 0 }; aviso(L('¡Suerte! El reloj ya corre.', 'Good luck! The clock is running.')); return 'arriba' }
 A.abandonar = () => { S.curso = null }
 A.terminar = () => {
-  const c = S.curso, min = Math.max(1, (Date.now() / 1e3 - c.t) / 60), est = c.min >= 30 && !/ruta|npc|ganga|receta|fabricar/.test(c.tipo) ? c.est * Math.max(.05, (min - VIAJE * .7) / (c.min - VIAJE * .7)) : c.est
+  const c = S.curso, min = Math.max(1, paso(c) / 60), est = c.min >= 30 && !/ruta|npc|ganga|receta|fabricar/.test(c.tipo) ? c.est * Math.max(.05, (min - VIAJE * .7) / (c.min - VIAJE * .7)) : c.est
   ventana(`<div class="tit">${med('n_oro', 64)}<div><h2>${L('Misión cumplida', 'Quest complete')}</h2><small>${esc(c.n)}, ${horas(min * 60)}</small></div></div><p>${L('¿Cuánto vale lo que juntaste? No hace falta que sea exacto: con esto la app aprende tu ritmo.', 'What is your loot worth? It doesn’t need to be exact: this is how the app learns your pace.')}</p>
    <div class="dos">${[[.5, L('Menos', 'Less')], [1, L('Más o menos eso', 'About that')], [1.4, L('Más', 'More')]].map(([k, t]) => `<button class="btn anc" data-a="cerrarMision:${Math.round(est * k)}:${Math.round(est)}">${t}, ${plata(est * k)}</button>`).join('')}</div>
    <form data-f="cerrarMision" data-est="${Math.round(est)}" class="fil" style="margin-top:14px;align-items:end"><label style="flex:1">${L('O poné el número, en oro', 'Or type the number, in gold')}<input name="g" inputmode="decimal" placeholder="12,5" required></label><button class="btn">${L('Guardar', 'Save')}</button></form>`)
   return false
 }
-const anotar = (real, est) => { const c = S.curso; if (!c) return; S.ses.push({ t: c.t, f: Math.floor(Date.now() / 1e3), tipo: c.tipo, n: c.n, est, real, z: c.z, c: pj().clase }); S.curso = null; cerrar(); aviso(L('Anotado. ', 'Saved. ') + plata(real)) }
+const anotar = (real, est) => { const c = S.curso; if (!c) return; const f = Math.floor(Date.now() / 1e3); S.ses.push({ t: f - paso(c), f, tipo: c.tipo, n: c.n, est, real, z: c.z, c: pj().clase }); S.curso = null; cerrar(); aviso(L('Anotado. ', 'Saved. ') + plata(real)) }
 A.cerrarMision = a => { const [r, e] = a.split(':').map(Number); anotar(r, e) }
 A['f:cerrarMision'] = f => { const g = parseFloat(String(f.g.value).replace(',', '.')); if (!(g >= 0)) return false; anotar(Math.round(g * 1e4), +f.dataset.est) }
 A.meta = () => { ventana(`<h2>${L('Tu meta de oro', 'Your gold goal')}</h2><p class="gris">${L('Un número te ordena: la montura, las bolsas, un arma.', 'A number keeps you focused: a mount, bags, a weapon.')}</p><form data-f="meta" class="campos"><label class="todo">${L('¿Para qué?', 'What for?')}<input name="n" value="${esc(S.meta?.n || '')}" maxlength="40" placeholder="${L('La montura', 'My mount')}"></label><label>${L('¿Cuánto oro?', 'How much gold?')}<input name="g" inputmode="numeric" value="${S.meta?.oro ? S.meta.oro / 1e4 : ''}" required></label><button class="btn pri todo">${L('Guardar meta', 'Save goal')}</button></form>`); return false }

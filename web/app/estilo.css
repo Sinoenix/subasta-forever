@@ -33,7 +33,7 @@ h1{font-size:36px}h2{font-size:27px;color:var(--oro2);text-shadow:0 1px 0 #4a2f0
 /* placas de hierro */
 .placa{background:linear-gradient(#2b2630f0,#1a171df5 90px);border:1px solid var(--canto);border-radius:5px;box-shadow:0 0 0 1px #08070a,inset 0 0 0 1px #0a080c,inset 0 2px 0 #ffffff0d,0 7px 18px #0008;padding:14px}
 .placa>header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 10px}.placa>p:last-child{margin-bottom:0}.placa .lista{margin:0 -14px}.placa .lista:last-child{margin-bottom:-14px}
-.marco{border:20px solid transparent;border-image:url(../../arte/marco.webp) 105 / 38px / 9px stretch;background:linear-gradient(#26212bf5,#17141af5) padding-box;padding:4px}
+.marco{border:20px solid transparent;border-image:url(../../arte/marco.webp) 105 / 38px / 9px stretch;background:linear-gradient(#26212b,#17141a) border-box;border-radius:8px;padding:4px}
 .gris{color:var(--gris)}.bien{color:var(--bien)}.mal{color:var(--mal)}.cen{text-align:center}
 .fil{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.dos{display:grid;gap:14px;align-items:start}
 .vacio{padding:18px 4px;color:var(--gris)}.vacio p{margin:0 0 12px;max-width:62ch}
@@ -95,9 +95,9 @@ dialog{border:0;padding:0;margin:auto auto 0;width:min(860px,100%);max-width:100
 #vent[open]{animation:sube .24s ease-out}#vent .cuerpo{max-height:94dvh;overflow:hidden auto;overscroll-behavior:contain;padding:18px 16px calc(26px + env(safe-area-inset-bottom));background:linear-gradient(#2a252ff7,#171419 160px);border-top:2px solid var(--oro);box-shadow:0 -10px 40px #000}
 .cerrar{position:absolute;z-index:3;right:10px;top:12px;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#c03a2b,#64110b);box-shadow:0 0 0 2px #1a0f0c,0 0 0 3px var(--oro3),0 3px 8px #000}.cerrar::before,.cerrar::after{content:"";position:absolute;left:12px;right:12px;top:20px;height:3px;background:#ffe3b0;border-radius:2px;transform:rotate(45deg)}.cerrar::after{transform:rotate(-45deg)}
 @keyframes sube{from{transform:translateY(36px);opacity:0}}
-.cuerpo>h2:first-child{padding-right:54px}
+.cuerpo>h2:first-child,.cuerpo>h2:first-child+p{padding-right:54px}
 .tit{display:flex;gap:12px;align-items:center;padding-right:52px;margin-bottom:12px}.tit .hueco{width:56px;height:56px}.tit h2{text-shadow:none}.tit small{line-height:1.2}
-#aviso{position:fixed;z-index:60;left:50%;bottom:calc(var(--nav) + 22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);max-width:min(92vw,520px);padding:11px 18px;background:#2b1a0a;border:1px solid var(--oro);border-radius:6px;color:#ffeec7;box-shadow:0 6px 24px #000;opacity:0;pointer-events:none;transition:.22s}#aviso.ver{opacity:1;transform:translate(-50%,0)}
+#aviso{position:fixed;z-index:60;left:0;right:0;margin:auto;width:fit-content;bottom:calc(var(--nav) + 22px + env(safe-area-inset-bottom));transform:translateY(20px);max-width:min(92vw,560px);padding:11px 18px;background:#2b1a0a;border:1px solid var(--oro);border-radius:6px;color:#ffeec7;box-shadow:0 6px 24px #000;opacity:0;pointer-events:none;transition:.22s}#aviso.ver{opacity:1;transform:none}
 .cargando{min-height:52vh;display:grid;place-items:center;text-align:center;color:var(--gris)}.cargando img{width:150px;height:150px;margin:auto;animation:late 1.6s ease-in-out infinite alternate}@keyframes late{to{filter:brightness(1.35) drop-shadow(0 0 18px #e6a23c66)}}
 
 /* la puerta */
@@ -132,7 +132,8 @@ dialog{border:0;padding:0;margin:auto auto 0;width:min(860px,100%);max-width:100
  body{font-size:18px}#app{display:grid;grid-template-columns:232px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh}.cab{grid-column:1/-1}.barra{grid-column:2;width:100%;padding:16px 26px 0}#v{grid-column:2;grid-row:3;width:100%;padding:16px 26px 60px;gap:18px}
  #nav{position:sticky;top:78px;grid-column:1;grid-row:2/span 3;height:calc(100vh - 78px);flex-direction:column;justify-content:flex-start;gap:4px;padding:18px 12px;border:0;border-right:2px solid var(--oro3);background:linear-gradient(90deg,#1f1b23e6,#151216e6)}#nav button{flex:none;display:flex;align-items:center;gap:12px;padding:6px 10px;font-size:18px;text-align:left}#nav .med{width:48px;height:48px}#nav button[aria-current=page]{background:linear-gradient(90deg,#e0aa4a26,transparent)}#nav button[aria-current=page] .med{transform:none}
  .marca img{width:62px;height:62px}.marca span{font-size:32px;max-width:none}.placa{padding:18px 20px}.placa .lista{margin-inline:-20px}.placa .lista:last-child{margin-bottom:-18px}.fila{padding-inline:20px}.fc{min-width:112px}
- dialog{margin:auto}#vent .cuerpo{max-height:88vh;padding:10px 14px 16px;border:20px solid transparent;border-image:url(../../arte/marco.webp) 105 / 38px / 9px stretch;background:linear-gradient(#2a252ffb,#171419fb) padding-box}.cerrar{right:24px;top:24px}#aviso{bottom:30px}.pest{margin:0;padding:0}}
+ dialog{margin:auto}#vent .cuerpo{max-height:88vh;padding:10px 14px 16px;border:20px solid transparent;border-image:url(../../arte/marco.webp) 105 / 38px / 9px stretch;background:linear-gradient(#2a252f,#171419 220px) border-box;border-radius:8px}.cerrar{right:24px;top:24px}#aviso{bottom:30px}.pest{margin:0;padding:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .tab{border-collapse:collapse;width:100%}.tab th{font-weight:400;color:var(--gris);font-size:15px}.tab th,.tab td{padding:7px 8px;border-bottom:1px solid var(--raya);text-align:right}.tab th:first-child,.tab td:first-child{text-align:left}
 .ren{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid var(--raya);line-height:1.2}.ren>:last-child{text-align:right;white-space:nowrap}
+.tips{display:grid;gap:9px}.tips li{padding-left:24px;position:relative;line-height:1.3}.tips li::before{content:"";position:absolute;left:4px;top:.42em;width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,#ffe19a,#a36a1c);box-shadow:0 0 0 1px #000}

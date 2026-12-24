@@ -33,5 +33,8 @@ export const CONSEJOS = () => [
   L('Cuatro bolsas grandes valen más que un arma nueva: volvés menos a la ciudad.', 'Four big bags beat a new weapon: fewer trips to town.'),
   L('Nunca gastes más de un cuarto de tu oro en un solo objeto para revender.', 'Never put more than a quarter of your gold in a single item to flip.'),
   L('Los martes hay mantenimiento y cambios. Mirá Novedades antes de comprar mucho de algo.', 'Tuesdays bring maintenance and changes. Check News before buying a lot of something.'),
+  L('¿Se despertó el más chico? Tocá Pausa sin culpa: los mobs no se van a ningún lado.', 'Did the little one wake up? Hit Pause without guilt: the mobs aren’t going anywhere.'),
+  L('Con mate se farmea mejor. No está medido, pero todos lo sabemos.', 'Farming goes better with mate. It hasn’t been measured, but we all know it.'),
+  L('Si vas a decir “una más y me voy a dormir”, elegí la misión de 30 minutos.', 'If you are about to say “one more and I’m off to bed”, pick the 30 minute quest.'),
   L('Primeros auxilios se sube con la tela que juntás y te ahorra comida toda la vida.', 'First Aid levels with the cloth you loot and saves you food forever.'),
 ]
