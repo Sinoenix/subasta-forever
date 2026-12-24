@@ -1,0 +1,21 @@
+name: Diagnostico
+on:
+  push:
+    branches: [diagnostico]
+permissions:
+  contents: write
+jobs:
+  mirar:
+    if: ${{ !contains(github.event.head_commit.message, 'resultado') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          BLIZZARD_ID: ${{ secrets.BLIZZARD_ID }}
+          BLIZZARD_SECRET: ${{ secrets.BLIZZARD_SECRET }}
+        run: python3 mirar.py
+      - run: |
+          git config user.name "subasta-forever-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add muestra.json && git commit -qm "resultado" && git push -q
