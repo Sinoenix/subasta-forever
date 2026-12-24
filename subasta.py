@@ -45,8 +45,8 @@ def lots_from(auctions, commodities):
         if not it.get("id") or b <= 0 or q <= 0:
             continue                          # solo puja: no hay precio de compra directa
         variant = ""
-        if it.get("bonus_lists") or it.get("modifiers"):
-            variant = ":" + "-".join(str(x) for x in sorted(it.get("bonus_lists") or [0]))
+        if it.get("bonus_lists"):             # sufijo al azar ("of the Bear"). Los "modifiers" solos no cambian el objeto
+            variant = ":" + "-".join(str(x) for x in sorted(it["bonus_lists"]))
         out["a%s" % a["id"]] = ["%d%s" % (it["id"], variant), q, b / q, a.get("time_left", "")]
     for c in commodities or []:
         it, q, u = c.get("item") or {}, int(c.get("quantity") or 1), int(c.get("unit_price") or 0)

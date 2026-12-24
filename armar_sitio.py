@@ -3,7 +3,7 @@ import glob, json, os, shutil, statistics, sys
 from array import array
 from collections import defaultdict
 import subasta as S
-from recolector import ESTADO, UTC3, horas, leer_gz, lectura
+from recolector import UTC3, como_uno, horas, leer_estado, leer_gz, lectura
 
 PARTES = 64
 NIVELES = 25
@@ -28,7 +28,7 @@ def main(d, out):
     shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "web", "index.html"), out)
     with open(os.path.join(d, "objetos.json"), encoding="utf-8") as f:
         items = json.load(f)
-    st = json.loads(leer_gz(ESTADO)) if os.path.exists(ESTADO) else {"lots": {}}
+    st = leer_estado()
     hs = horas(d)
     tss = sorted(hs)
     ult = tss[-1]
@@ -54,7 +54,7 @@ def main(d, out):
             D[int(r[0])].append((len(dts), round(r[2]), round(r[1]), round(r[4])))
         dts.append(t + 43200)
     lots = defaultdict(lambda: defaultdict(int))
-    for k, q, u, _ in st["lots"].values():
+    for k, q, u, _ in como_uno(st["lots"]).values():
         lots[int(k)][round(u)] += q
     filas, partes = [], [dict() for _ in range(PARTES)]
     for k in sorted(set(H) | set(D)):
